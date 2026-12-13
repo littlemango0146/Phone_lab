@@ -1,17 +1,116 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>電路實驗室</title>
-<style>
-*{box-sizing:border-box}body{margin:0;color:#ebeff7;background:#10141c;font:16px/1.6 "Noto Sans TC","Microsoft JhengHei",sans-serif;--mint:#56e4c2;--line:#303846;--panel:#191f2a;user-select:none}button,select{font:inherit;font-size:14px;color:inherit;cursor:pointer;background:transparent;border:none;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 12px}button:hover,select,.tile:hover{background:#303a4a;color:white}button:disabled{opacity:.35;cursor:default}svg{vertical-align:middle;overflow:visible}header,.row,.spread,.bar{display:flex;align-items:center;gap:10px}.spread,header{justify-content:space-between}header{height:72px;background:#1a202b;border-bottom:1px solid var(--line);padding:0 24px}strong{font-size:20px;letter-spacing:1px}.logo{background:var(--mint);color:#08241e;padding:7px;border-radius:11px}nav{background:#10151e;border:1px solid var(--line);padding:4px;border-radius:12px;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}nav button{padding:8px 22px;color:#a6b0c1;font-weight:bold}.active,.primary{background:var(--mint)!important;color:#092922!important;font-weight:bold}.primary:hover{filter:brightness(1.09)}main{display:grid;grid-template-columns:clamp(246px,20vw,310px) 1fr clamp(230px,18vw,290px);height:calc(100dvh - 72px)}aside{background:var(--panel);padding:22px;overflow:auto;scrollbar-width:thin;border-right:1px solid var(--line)}aside:last-child{border-left:1px solid var(--line);border-right:0;padding:22px 18px}h2{font-size:17px;margin:0}h2 svg,.accent{color:var(--mint)}h1{font-size:22px;margin:12px 0}hr{border:0;border-top:1px solid var(--line);margin:20px 0}p{margin:10px 0;color:#c6cfde;line-height:1.85}small,.muted{color:#9ba9be;font-size:14px}.tag{color:var(--mint);background:#203e3e;padding:4px 10px;border-radius:6px;font-size:13px}.line{display:flex;gap:10px;margin:16px 0;color:#cbd4e3;font-size:15px}.num{flex:none;color:var(--mint);border:1px solid #39605e;border-radius:50%;width:23px;height:23px;text-align:center;font:14px/21px monospace}.wide{width:100%;margin-top:12px;border:1px solid #3b4658;padding:11px}.primary{border:0}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.tile{background:#222a38;border:1px solid #323c4d;flex-direction:column;gap:3px;padding:10px 3px;touch-action:none;min-width:0;font-size:15px}.tile:hover{border-color:var(--mint)}.tile svg{width:94%;height:clamp(62px,9vh,100px)}#desk{position:relative;overflow:hidden;background:radial-gradient(circle,#293241 1px,transparent 1.3px) center/22px 22px,#10151e;touch-action:none}#board{width:100%;height:100%;overflow:hidden}.part,.post,.wire{cursor:grab}.post{cursor:crosshair}.post:hover .halo,.chosen .halo{stroke:#65ffdc;stroke-width:3;fill:#55eaca44}.wire:hover{stroke:#55eaca55}.bar,#status,#trash,#hint{position:absolute;background:#202836;border:1px solid #354051;border-radius:12px;box-shadow:0 5px 16px #0003}.bar{bottom:22px;left:50%;transform:translateX(-50%);padding:5px;gap:1px;white-space:nowrap}.bar button{padding:9px}.div{height:22px;width:1px;background:#414b5b;margin:0 5px}#status{top:18px;left:18px;display:flex;align-items:center;gap:9px;font-size:14px;padding:7px 13px;border-radius:20px}#status i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 9px currentColor}#trash{right:16px;top:16px}#hint{top:70px;left:50%;transform:translateX(-50%);padding:8px 16px;font-size:14px;width:max-content;max-width:95%;pointer-events:none}dialog{background:var(--panel);border:1px solid #3c4656;color:inherit;border-radius:16px;width:min(420px,94vw);padding:25px}dialog::backdrop{background:#03060bb5}#clock{font: bold 30px monospace;color:#ffd483}.progress{height:5px;background:#394353;border-radius:9px;margin:16px 0;overflow:hidden}.progress div{height:100%;background:var(--mint)}.ghost{width:110px;position:fixed;pointer-events:none;transform:translate(-50%,-50%);z-index:10}.flow{animation:move 1.3s linear infinite}@keyframes move{to{stroke-dashoffset:-40}}[hidden]{display:none!important}
-@media(max-width:1050px){main{grid-template-columns:215px 1fr 195px}aside,aside:last-child{padding:15px}.bar button{padding:7px}.tiles{gap:6px}}
-@media(max-width:820px){header{height:58px;padding:0 10px}strong{font-size:16px}nav{position:static;transform:none}nav button{padding:6px;font-size:13px}header #help{padding:4px}header strong{gap:5px}header button svg,header button span{display:none}header #help svg{display:block}main{display:flex;flex-direction:column;height:auto}aside{max-height:214px}#desk{height:60dvh;min-height:400px}.tiles{grid-template-columns:repeat(4,1fr);margin-top:8px}aside:last-child{max-height:none}.bar{bottom:8px}.bar button{padding:6px}#status{top:8px;left:8px}#trash{top:8px}aside hr{margin:10px 0}.tile svg{height:50px}#left h1{font-size:18px;margin:6px 0}#left p{font-size:15px;line-height:1.55}.wide{margin-top:6px;padding:7px}}
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#1d294b;--muted:#586887;--line:#dde5f4;--blue:#5349eb;--mint:#007d65;--shadow:0 6px 20px #2c4d9912,0 1px 3px #34417109;--hdr:76px;--pad:clamp(16px,1.55vw,26px)}
+body{margin:0;color:var(--ink);background:#f2f6ff;font:16px/1.6 "PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+svg{vertical-align:middle;overflow:visible}
+button,select{font:inherit;font-weight:600;font-size:15px;cursor:pointer;border:none;background:transparent;color:inherit;min-height:44px;border-radius:12px;padding:8px 13px;touch-action:manipulation;transition:background .16s,box-shadow .16s,transform .15s}
+button,header,.row,.spread,.bar,nav{display:flex;align-items:center;gap:9px}
+button{justify-content:center}button:active:not(:disabled){transform:scale(.97)}button:disabled{opacity:.42;cursor:default}
+button:focus-visible,select:focus-visible{outline:3px solid #21b7ec;outline-offset:2px}
+header,.spread{justify-content:space-between}
+header{height:var(--hdr);background:white;padding:0 24px;border-bottom:1px solid var(--line);position:relative;z-index:2;box-shadow:0 2px 14px #253c7c07}
+strong{font-size:22px;font-weight:800;letter-spacing:1px}
+.logo{background:linear-gradient(140deg,#7667ff,#473bd9);border-radius:14px;width:42px;height:42px;justify-content:center;box-shadow:0 4px 10px #5148e935}
+.logo svg{fill:#ffe364;color:#ffe364;width:26px;height:26px}
+nav{position:absolute;left:50%;transform:translateX(-50%);border-radius:16px;background:#eff2fd;padding:5px;gap:4px}
+nav button{padding:8px 25px;color:#586688;white-space:nowrap;font-size:16px}
+.active,.primary{color:white;background:linear-gradient(115deg,#6253fa,#4840de);box-shadow:0 4px 10px #4835cd28}
+#help{color:#46577a;border:1px solid var(--line)}
+main{display:grid;grid-template-columns:clamp(248px,21vw,322px) minmax(0,1fr) clamp(222px,18.5vw,284px);height:calc(100vh - var(--hdr));height:calc(100dvh - var(--hdr));grid-template-rows:minmax(0,1fr)}
+aside{background:white;padding:var(--pad);overflow:auto;scrollbar-width:thin;scrollbar-color:#d6dff0 transparent;min-width:0;overscroll-behavior:contain}
+#left{border-right:1px solid var(--line)}
+#rack{border-left:1px solid var(--line);padding:var(--pad) clamp(12px,1.25vw,22px)}
+h2{font-size:18px;margin:0}h2>svg{color:var(--blue)}#rack h2 svg{color:#087bce}
+hr{border:none;border-top:1px solid var(--line);margin:18px 0}
+h1{font-size:clamp(20px,1.55vw,25px);line-height:1.4;margin:12px 0 8px;letter-spacing:.3px}
+p{margin:9px 0 14px;color:#415174;line-height:1.78}
+.muted,small{font-size:14px;color:var(--muted)}
+.accent{color:var(--mint)}
+.topic{position:relative;overflow:hidden;padding:18px;margin:21px 0 22px;background:linear-gradient(120deg,#edf0ff,#e6eeff 65%,#def5ff);border-radius:18px}
+.topic p{margin:0;position:relative}
+.topic h1{position:relative}
+.topic:before{content:"";position:absolute;right:-20px;top:-34px;border-radius:50%;width:78px;height:78px;border:16px solid #b1c6ff55;box-shadow:0 0 0 14px #becbff3a}
+.tag{display:inline-flex;font-weight:700;color:#5143d4;border-radius:8px;background:#edeaff;padding:4px 9px;font-size:14px}
+.topic .tag{background:#ffffffde}
+.line{display:flex;gap:11px;margin:17px 0 0;color:#3a4b70;line-height:1.68}
+.num{height:27px;width:27px;background:#eceaff;color:#5644df;font:bold 15px/27px Arial;border-radius:50%;text-align:center;flex:none}
+.line:nth-of-type(3n) .num{background:#d6f8ef;color:#057a63}.line:nth-of-type(3n+1) .num{background:#ffe9ca;color:#a55400}
+.wide{width:100%;margin-top:12px;border:1px solid var(--line);min-height:46px}
+.primary{border:0}
+#nextDemo{margin-top:22px}
+.tip{margin-top:22px;display:flex;gap:10px;background:#fff7e2;border-radius:15px;padding:13px;font-size:14px;color:#805217;line-height:1.7}
+.tip svg{flex:none;color:#ed9415;margin-top:2px}
+#rack .muted{margin:14px 0;justify-content:center;gap:6px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:21px}
+.tile{position:relative;flex-direction:column;justify-content:center;gap:4px;padding:11px 6px 8px;touch-action:none;min-width:0;border-radius:16px;background:var(--tint);border:1px solid #2938980a;color:#243456}
+.tile:after{content:"+";position:absolute;top:6px;right:6px;width:19px;height:19px;background:#ffffffc9;border-radius:50%;color:#526286;font:18px/18px Arial}
+.tile svg{width:94%;height:clamp(59px,9vh,106px);filter:drop-shadow(0 4px 2px #1f2c5321)}
+.tile:nth-child(1){--tint:#fff1cf}.tile:nth-child(2){--tint:#e1efff}.tile:nth-child(3){--tint:#ffe6de}.tile:nth-child(4){--tint:#d9f7ee}.tile:nth-child(5){--tint:#eae5ff}.tile:nth-child(6){--tint:#dff5ff}.tile:nth-child(7){--tint:#ffebf3}.tile:nth-child(8){--tint:#eff5d7}
+#desk{position:relative;overflow:hidden;touch-action:none;background:radial-gradient(circle,#c6d3ed 1.1px,transparent 1.3px) center/23px 23px,linear-gradient(135deg,#f3f8ff,#eef1ff 75%,#ecf6ff)}
+#board{width:100%;height:100%;overflow:hidden;display:block}
+.part,.post,.wire{cursor:grab}.post{cursor:crosshair}
+.part>text:last-child{font-weight:bold;paint-order:stroke;stroke:#f3f7ff;stroke-width:6px;stroke-linejoin:round}
+.post.chosen .halo,.post.target .halo{stroke:#5949fa;stroke-width:3px;fill:#6455ff26}
+.bar,#status,#trash,#hint,#expand{position:absolute;background:white;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.bar{bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);gap:2px;padding:6px;border-radius:18px;white-space:nowrap}
+.bar button{padding:8px;min-width:44px;color:#334460}
+.bar .accent{color:#5146e5;background:#eceaff}
+#fit{font-variant-numeric:tabular-nums;min-width:58px}
+.div{height:21px;width:1px;background:var(--line);margin:0 4px}
+#status{top:18px;left:18px;display:flex;align-items:center;gap:9px;font-size:14px;font-weight:700;padding:9px 14px;border-radius:24px;color:var(--mint)}
+#status i{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px #14c59b19}
+#trash,#expand{top:18px;right:18px;color:#506083}
+#trash svg{color:#dc5364}#expand{right:117px;padding:10px;min-width:44px}
+#hint{top:73px;left:50%;transform:translateX(-50%);padding:8px 16px;font-size:14px;background:#323560;color:white;width:max-content;max-width:95%;pointer-events:none}
+dialog{background:white;border:0;border-radius:24px;padding:24px;color:inherit;width:min(420px,94vw);max-height:92dvh;box-shadow:0 16px 70px #21295640}dialog::backdrop{background:#16203e70;backdrop-filter:blur(3px)}
+select{font-size:16px;border:1px solid #d5dcf4;background:#f6f7ff}
+#clock{font:bold 23px/1.4 ui-monospace,monospace;color:#ac4a12;background:#fff0d9;padding:4px 9px;border-radius:10px}
+.progress{display:flex;gap:5px;margin:16px 0 20px}.progress i{height:7px;flex:1;background:#e6eaf6;border-radius:6px}.progress .current{background:var(--blue)}.progress .ok{background:#13b997}.progress .partial{background:#ffad50}
+#enlarge{border:1px solid #d7ddf0;margin-top:12px}
+#enlarge svg{max-height:clamp(125px,25vh,245px)}
+#send{margin-top:14px}
+.stats{display:flex;justify-content:space-around;text-align:center;margin:15px 0 20px;background:#f0f3ff;border-radius:14px;padding:12px 0;color:var(--blue)}
+.stats b{display:block;font:800 25px Arial}
+.result{padding:12px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:bold}
+.ghost{width:114px;position:fixed;pointer-events:none;transform:translate(-50%,-60%);z-index:10;filter:drop-shadow(0 6px 6px #12234744)}
+.flow{animation:move 1.3s linear infinite}@keyframes move{to{stroke-dashoffset:-40}}
+[hidden]{display:none!important}
+@media(hover:hover){button:hover:not(:disabled,.primary,.active,.tile){background:#eff2ff;color:var(--blue)}.tile:hover{box-shadow:0 0 0 2px #7f74ff;transform:translateY(-2px)}.primary:hover{filter:brightness(1.09)}.post:hover .halo{fill:#6b62ff22;stroke:#6659f9;stroke-width:2}.wire:hover{stroke:#5881f737}}
+@media(max-width:1130px),(max-height:770px){
+:root{--hdr:66px;--pad:15px}main{grid-template-columns:231px minmax(0,1fr) 202px}header{padding:0 16px}
+#rack{padding:15px 10px}.tiles{gap:7px;margin-top:14px}.tile{padding:8px 3px 6px;font-size:14px;border-radius:13px}.tile svg{height:clamp(42px,8.5vh,80px)}.tile:after{width:16px;height:16px;font-size:16px;line-height:16px;right:4px;top:4px}
+.topic{padding:13px;margin:13px 0 15px}.line,.tip{margin-top:12px;font-size:15px}.tip{font-size:14px;padding:10px}.wide{margin-top:9px}#nextDemo{margin-top:15px}.bar{bottom:12px}.bar button{padding:6px}#rack .muted{font-size:13px}hr{margin:13px 0}
+}
+@media(max-width:959px) and (min-width:651px),(orientation:portrait) and (min-width:960px) and (max-width:1180px){
+main{grid-template-columns:228px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+#rack{grid-column:1/-1;border-top:1px solid var(--line);padding:9px 12px calc(11px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+#rack h2{font-size:16px}#rack .muted{display:none}.tiles{grid-template-columns:repeat(8,minmax(0,1fr));margin-top:5px}.tile svg{height:53px}.tile{font-size:14px}
+nav button{padding:7px 12px}strong{font-size:19px}#help span{display:none}
+}
+@media(max-width:650px){
+:root{--hdr:60px}header{padding:0 8px;gap:4px}strong{font-size:15px;letter-spacing:0}strong.row{gap:5px}.logo{width:29px;height:29px;border-radius:10px}.logo svg{width:19px}
+nav{position:static;transform:none;padding:2px;gap:0}nav button{font-size:14px;padding:4px 7px;min-height:40px}nav svg,#help span{display:none}#help{padding:6px;border:none}
+main{display:grid;grid-template-columns:1fr;grid-template-rows:auto minmax(330px,1fr) auto;min-height:650px}aside{padding:11px 14px}
+#left{max-height:25dvh;min-height:100px;border-bottom:1px solid var(--line)}
+#rack{padding:7px 9px calc(7px + env(safe-area-inset-bottom))}#rack h2,#rack .muted{display:none}.tiles{grid-template-columns:repeat(4,1fr);margin:0;gap:5px}.tile{padding:3px;gap:0}.tile svg{height:38px}
+.bar{bottom:6px;gap:0;padding:3px}.bar button{min-width:39px;padding:4px}#flow svg{display:none}.div{margin:0 2px}
+#status,#expand,#trash{top:7px}#status{left:8px;padding:7px 10px;font-size:13px}#trash{right:7px}#expand{right:104px}
+.topic{margin:7px 0}.topic h1{display:inline;font-size:17px;margin-left:10px}.topic p{margin:5px 0;font-size:15px}#left h2{font-size:16px}
+}
+main.focus{grid-template-columns:1fr;grid-template-rows:1fr}main.focus aside{display:none!important}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}}
+#focusTime{display:none}main.focus #focusTime:not(:empty){display:block;position:absolute;top:20px;left:50%;transform:translateX(-50%);background:#fff1cd;color:#964700;font:bold 20px/40px monospace;border-radius:12px;padding:0 12px}
+#rack{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+@media(max-width:650px){main.focus #focusTime:not(:empty){top:58px}}
 </style>
-<header><strong class="row"><span class="logo row" data-i="bolt"></span>電路實驗室</strong><nav><button id="free" data-i="lab">自由實驗</button><button id="quiz" data-i="list">限時測驗</button></nav><button id="help" data-i="help"><span>操作說明</span></button></header>
-<main><aside id="left"></aside><section id="desk"><svg id="board"></svg><div id="status"></div><button id="trash" data-i="trash">清空</button><div id="hint" hidden></div>
-<div class="bar"><button id="undo" data-i="undo" title="復原"></button><button id="redo" data-i="redo" title="重做"></button><div class="div"></div><button id="minus" data-i="minus" title="縮小"></button><button id="fit" title="置中並重設比例">100%</button><button id="plus" data-i="plus" title="放大"></button><div class="div"></div><button id="flow" data-i="flow" class="accent">電流</button></div></section>
-<aside><h2 class="row" data-i="box">實驗器材</h2><div class="tiles" id="tiles"></div><hr><div class="muted row" data-i="hand">拖曳或點選器材加入</div></aside></main><dialog id="modal"></dialog>
+<header><strong class="row"><span class="logo row" data-i="bolt"></span>電路實驗室</strong><nav><button id="free" data-i="lab">自由實驗</button><button id="quiz" data-i="list">限時測驗</button></nav><button id="help" aria-label="操作說明" data-i="help"><span>操作說明</span></button></header>
+<main><aside id="left"></aside><section id="desk"><svg id="board"></svg><span id="focusTime"></span><div id="status"></div><button id="expand" data-i="expand" title="放大工作區"></button><button id="trash" data-i="trash">清空</button><div id="hint" hidden></div>
+<div class="bar"><button id="undo" data-i="undo" title="復原"></button><button id="redo" data-i="redo" title="重做"></button><div class="div"></div><button id="minus" data-i="minus" title="縮小"></button><button id="fit" title="完整顯示電路">100%</button><button id="plus" data-i="plus" title="放大"></button><div class="div"></div><button id="flow" data-i="flow" class="accent">電流</button></div></section>
+<aside id="rack"><h2 class="row" data-i="box">實驗器材</h2><div class="tiles" id="tiles"></div><div class="muted row" data-i="hand">點一下或拖入工作區</div></aside></main><dialog id="modal"></dialog>
 <script>
 const offline='<!doctype html>'+document.documentElement.outerHTML
-function downloadCopy(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([offline],{type:'text/html;charset=utf-8'}));a.download='電路實驗室_v3.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
-const $=id=>document.getElementById(id),paths={bolt:'M14 2 4 14h7l-1 8 10-13h-7Z',lab:'M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M7 14h10',list:'M9 5H5v16h14V5h-4M9 3h6v4H9zM8 12h8M8 16h6',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17v.2',trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',undo:'M9 5 3 11l6 6M3 11h11q7 0 7 8',redo:'M15 5l6 6-6 6m6-6H10q-7 0-7 8',minus:'M5 12h14',plus:'M5 12h14M12 5v14',flow:'M2 12h5l3-9 4 18 3-9h5',box:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5',hand:'M5 4l15 9-7 1-4 7z',book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',close:'M6 6l12 12M6 18 18 6'}
+function downloadCopy(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([offline],{type:'text/html;charset=utf-8'}));a.download='電路實驗室_v4.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+const $=id=>document.getElementById(id),paths={expand:'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',collapse:'M4 9h5V4m6 0v5h5M9 20v-5H4m11 5v-5h5',bulb:'M9 18c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 22h4M12 14V9',swap:'M3 7h15l-3-3M21 17H6l3 3',bolt:'M14 2 4 14h7l-1 8 10-13h-7Z',lab:'M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M7 14h10',list:'M9 5H5v16h14V5h-4M9 3h6v4H9zM8 12h8M8 16h6',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17v.2',trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',undo:'M9 5 3 11l6 6M3 11h11q7 0 7 8',redo:'M15 5l6 6-6 6m6-6H10q-7 0-7 8',minus:'M5 12h14',plus:'M5 12h14M12 5v14',flow:'M2 12h5l3-9 4 18 3-9h5',box:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5',hand:'M5 4l15 9-7 1-4 7z',book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',close:'M6 6l12 12M6 18 18 6'}
 const icon=k=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
 document.querySelectorAll('[data-i]').forEach(e=>{e.insertAdjacentHTML('afterbegin',icon(e.dataset.i));if(e.title)e.setAttribute('aria-label',e.title)})
 const names={E:'電源',S:'開關',L:'燈泡',R:'定值電阻',A:'安培計',V:'伏特計',B:'乾電池',P:'可變電阻'},vals={E:3,B:1.5,L:10,R:20,P:30},ids=Object.keys(names)
@@ -27,7 +126,7 @@ if(k=='L')a+=(lit?'<circle cy="-20" r="112" fill="url(#glow)" pointer-events="no
 if(k=='R'||k=='P'){a+=rect(-65,8,130,6,'metal')+rect(-43,-3,86,28,'#dec193',10);for(let i=0;i<4;i++)a+=rect([-31,-17,-3,23][i],-3,7,28,['#c13724','#261e16','#322521','#b28834'][i],0);if(k=='P')a+=rect(-49,-21,98,6,'metal')+rect(v*.85-48,-32,13,39,'black');label=v+' Ω'}
 if(m){let range=p.range||(k=='A'?.6:3),u=p.u||0;a=rect(-78,-62,156,111,'black',8)+rect(-70,-54,140,68,'#f5f4e9')+rect(-74,15,148,30,'#303a47');for(let j=0;j<=30;j++){let t=(j/30-.5)*1.72,s=Math.sin(t),c=Math.cos(t),r=j%5?63:58;a+=line(69*s,31-69*c,r*s,31-r*c,'#202838',j%5?1:1.8);if(j%5==0)a+=txt(50*s,34-50*c,+(j*range/30).toFixed(2),9,'#171c27')}let t=(Math.min(1.05,Math.max(-.05,u/range))-.5)*1.72;a+=txt(0,6,k,21,'#152131')+line(0,14,65*Math.sin(t),31-65*Math.cos(t),'#e33728',2.4)+txt(-50,43,'−',12)+txt(0,43,k=='A'?'0.6':'3',12)+txt(50,43,k=='A'?'3':'15',12);label=Math.abs(u)>range+.00001?'超量程':u.toFixed(2)+' '+k}
 pins(k).forEach((x,j)=>{let key=id+':'+j;a+=`<g transform="translate(${x} 23)" class="post ${!mini&&pending==key?'chosen':''}" data-key="${key}">`+rect(-11,-4,22,12,'metal',5)+rect(-10,-10,20,14,j?'red':'black',6)+`<ellipse cy="-7" rx="8" ry="4" fill="${j?'#ff6655':'#626d7a'}"/><circle cy="-5" r="3" fill="#29282b"/><circle class="halo" cy="-5" r="17" fill="transparent"/></g>`})
-return a+(mini?'':txt(0,70,id+(label?'   ·   '+label:''),18,m&&(p.u<0||Math.abs(p.u)>p.range+.00001)?'#ff9080':'#e3eaf5'))
+return a+(mini?'':txt(0,70,id+(label?'   ·   '+label:''),18,m&&(p.u<0||Math.abs(p.u)>p.range+.00001)?'#b82136':'#25365e'))
 }
 let parts=[],wires=[],pending=null,past=[],future=[],zoom=1,pan=[0,0],drag=null,mode='free',q=0,scores=[],limit=180,end=0,showFlow=true,demo=0,notice
 const board=$('board'),get=id=>parts.find(p=>p.id==id),key=(p,j)=>p.id+':'+j
@@ -55,7 +154,7 @@ if(p.i)active=true
 if('AV'.includes(p.k)){if(p.u<0)err='電表反接';if(Math.abs(p.u)>p.range+.00001)err='電表超量程';if(p.bad)err='請只選一個量程'}}
 if(short||(!grading&&parts.some(p=>p.bad))){for(let p of parts)p.i=p.u=0;active=false}
 if(short)err='短路・已停止供電'
-$('status').innerHTML='<i></i>'+(err||(active?'電路已接通':'電路未接通'));$('status').style.color=err?'#ff8b79':active?'var(--mint)':'#bcc8d9'
+$('status').innerHTML='<i></i>'+(err||(active?'電路已接通':'電路未接通'));$('status').style.color=err?'#c32442':active?'var(--mint)':'#546484'
 }
 function current(w){let seen=new Set([w[0]]);for(let i=0;i<wires.length;i++)for(let v of wires)if(v!==w){if(seen.has(v[0]))seen.add(v[1]);if(seen.has(v[1]))seen.add(v[0])}
 return parts.reduce((s,p)=>s+p.i*(Number(seen.has(key(p,0)))-Number(seen.has(key(p,2))||seen.has(key(p,1)))),0)}
@@ -73,20 +172,21 @@ function draw(){
 let locked=['marked','end'].includes(mode);$('trash').disabled=locked;document.querySelectorAll('.tile').forEach(el=>el.disabled=locked)
 solve();let g=$('scene');g.setAttribute('transform','translate('+pan+') scale('+zoom+')')
 let cables=wires.map((w,i)=>{let d=routed(w),c=w.some(x=>x.startsWith('E')||x.startsWith('B'))?w.find(x=>/^[EB]/.test(x)).endsWith(':0'):w.every(x=>x.endsWith(':0')),f=current(w)
-return `<g data-w="${i}" fill="none" stroke-linecap="round"><path d="${d}" stroke="#060911" stroke-width="9"/><path d="${d}" stroke="${c?'#70839b':'#e85643'}" stroke-width="6"/><path d="${d}" stroke="${c?'#293342':'#ae2b1d'}" stroke-width="3"/>`+(showFlow&&Math.abs(f)>.00001?`<path class="flow" d="${d}" stroke="#ffe699" stroke-width="3.7" stroke-dasharray="1 19" style="animation-direction:${f>0?'normal':'reverse'}"/>`:'')+`<path class="wire" d="${d}" stroke="transparent" stroke-width="14"/></g>`}).join('');g.innerHTML=parts.map(p=>`<g class="part" data-id="${p.id}" transform="translate(${p.x} ${p.y})">${art(p)}</g>`).join('')+cables+'<path id="temp" stroke="#56e4c2" stroke-width="3" stroke-dasharray="7 6" fill="none" pointer-events="none"/>'
+return `<g data-w="${i}" fill="none" stroke-linecap="round"><path d="${d}" stroke="${c?'#283958':'#be2d37'}" stroke-width="8"/><path d="${d}" stroke="${c?'#70839b':'#e85643'}" stroke-width="6"/><path d="${d}" stroke="${c?'#293342':'#ee414a'}" stroke-width="3"/>`+(showFlow&&Math.abs(f)>.00001?`<path class="flow" d="${d}" stroke="#ffe699" stroke-width="3.7" stroke-dasharray="1 19" style="animation-direction:${f>0?'normal':'reverse'}"/>`:'')+`<path class="wire" d="${d}" stroke="transparent" stroke-width="14"/></g>`}).join('');g.innerHTML=parts.map(p=>`<g class="part" data-id="${p.id}" transform="translate(${p.x} ${p.y})">${art(p)}</g>`).join('')+cables+'<path id="temp" stroke="#5740f2" stroke-width="3" stroke-dasharray="7 6" fill="none" pointer-events="none"/>'
 g.querySelectorAll('.part').forEach(el=>{let top=el.cloneNode(false);el.querySelectorAll('.post').forEach(post=>top.append(post));g.append(top)})
-if(!parts.length)g.innerHTML+=txt(0,0,'從器材區拖入第一件器材',17,'#8392a9')
+if(!parts.length)g.innerHTML+=txt(-pan[0]/zoom,-pan[1]/zoom,mode=='marked'||mode=='end'?'本題未放置器材':'點選或拖入第一件器材',20/zoom,'#566990')
+$('expand').disabled=!parts.length&&!$('desk').parentElement?.classList.contains('focus')
 $('fit').textContent=Math.round(zoom*100)+'%';$('undo').disabled=locked||!past.length;$('redo').disabled=locked||!future.length;$('flow').className=showFlow?'accent':''
 }
 let width,height
-function resize(){let r=board.getBoundingClientRect();width=Math.max(700,670*r.width/r.height);height=width*r.height/r.width;board.setAttribute('viewBox',[-width/2,-height/2,width,height].join(' '))}
+function resize(){let r=board.getBoundingClientRect();if(!r.width||!r.height)return;width=Math.max(638,624*r.width/Math.max(1,r.height));height=width*r.height/r.width;board.setAttribute('viewBox',[-width/2,-height/2,width,height].join(' '))}
 new ResizeObserver(resize).observe(board)
 function coords(e){let t=new DOMPoint(e.clientX,e.clientY).matrixTransform($('scene').getScreenCTM().inverse());return [t.x,t.y]}
 function flash(s){clearTimeout(notice);$('hint').textContent=s;$('hint').hidden=false;notice=setTimeout(()=>$('hint').hidden=true,2400)}
 function snap(){return JSON.stringify([parts,wires])}
 function save(s=snap()){past.push(s);if(past.length>100)past.shift();future=[]}
 function restore(a,b){if(!a.length)return;b.push(snap());[parts,wires]=JSON.parse(a.pop());pending=null;draw()}
-function reset(){parts=[];wires=[];past=[];future=[];pending=null;pan=[0,0];zoom=1}
+function reset(){touches.clear();pinch=null;cancelMove();parts=[];wires=[];past=[];future=[];pending=null;pan=[0,0];zoom=1}
 function sample(i){
 reset();demo=i;let k=i==0?'A':i==1?'L':'R'
 create('E',-155,-144);create('S',155,-144).on=true;create('L',-155,118);create(k,155,118)
@@ -98,35 +198,81 @@ function popup(title,body,buttons){let m=$('modal');m.style.width=title=='依圖
 function remove(p){save();parts=parts.filter(x=>x!=p);wires=wires.filter(w=>!w.some(t=>t.split(':')[0]==p.id));pending=null;draw()}
 function edit(p){let variable='EPRL'.includes(p.k),source=p.k=='E',opts=source?[1.5,3,4.5,6,9,12]:[5,10,15,20,30,40,50,60,80,100];popup(names[p.k]+' '+p.id,variable?'<p>'+(source?'電壓':'電阻')+'　<select id="val">'+opts.map(x=>'<option '+(p.v==x?'selected':'')+' value="'+x+'">'+x+(source?' V':' Ω')+'</option>').join('')+'</select></p>':'<p>'+({B:'電壓為 1.5 V。',S:'點一下開關可切換通斷。',A:'黑色為負接線柱，紅色可選 0.6 A 或 3 A。',V:'黑色為負接線柱，紅色可選 3 V 或 15 V。'})[p.k]+'</p>',[...(variable?[['套用',()=>{save();p.v=+$('val').value;draw()}]]:[]),['移除器材',()=>remove(p)]])}
 function connect(a,b){if(a==b)return;if(wires.some(w=>w.includes(a)&&w.includes(b)))return flash('已連接這兩個接線柱');save();wires.push([a,b])}
-$('tiles').innerHTML=ids.map(k=>'<button class="tile" data-kind="'+k+'"><svg viewBox="-88 -68 176 122" style="pointer-events:none">'+art({k,v:vals[k]},true)+'</svg>'+names[k]+'</button>').join('')
-function nearest(e){let [x,y]=coords(e),dist=25/Math.min(1,zoom),res;for(let p of parts)for(let j in pins(p.k)){let t=key(p,j),[a,b]=point(t),d=Math.hypot(a-x,b-y);if(d<dist){dist=d;res=t}}return res}
+$('tiles').innerHTML=ids.map(k=>'<button class="tile" aria-label="加入'+names[k]+'" data-kind="'+k+'"><svg viewBox="-88 -68 176 122" style="pointer-events:none">'+art({k,v:vals[k]},true)+'</svg>'+names[k]+'</button>').join('')
+const touches=new Map()
+let pinch=null
+function fingers(){
+ const [a,b]=[...touches.values()],r=board.getBoundingClientRect(),s=width/r.width
+ return {x:((a.x+b.x-r.width)/2-r.left)*s,y:((a.y+b.y-r.height)/2-r.top)*s,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}
+}
+function cancelMove(){
+ if(drag?.p&&drag.moved){drag.p.x=drag.px;drag.p.y=drag.py}
+ drag?.ghost?.remove();drag=null
+}
+function release(e){
+ touches.delete(e.pointerId)
+ if(!pinch)return false
+ if(!touches.size)pinch=null
+ return true
+}
+function scaleTo(z){return Math.max(.4,Math.min(2.6,z))}
+function toggleSpace(){
+ let full=$('desk').parentElement.classList.toggle('focus')
+ $('expand').innerHTML=icon(full?'collapse':'expand')
+ $('expand').title=full?'顯示題目和器材':'放大工作區'
+ $('expand').setAttribute('aria-label',$('expand').title)
+}
+$('expand').onclick=toggleSpace
+function showPanel(){if($('desk').parentElement?.classList.contains('focus'))toggleSpace()}
+function arrange(){
+ if(!parts.length){zoom=1;pan=[0,0];draw();return}
+ let xs=parts.map(p=>p.x),ys=parts.map(p=>p.y)
+ let left=Math.min(...xs)-112,right=Math.max(...xs)+112,top=Math.min(...ys)-85,bottom=Math.max(...ys)+90
+ let unit=width/board.clientWidth
+ zoom=scaleTo(Math.min(1,(width-24*unit)/(right-left),(height-150*unit)/(bottom-top)))
+ pan=[-(right+left)*zoom/2,-(bottom+top)*zoom/2-7*unit];draw()
+}
+function nearest(e){let [x,y]=coords(e),dist=Math.max(16,(e.pointerType=='touch'?23:15)*width/board.clientWidth/zoom),res;for(let p of parts)for(let j in pins(p.k)){let t=key(p,j),[a,b]=point(t),d=Math.hypot(a-x,b-y);if(d<dist){dist=d;res=t}}return res}
 document.onpointerdown=e=>{
+if(e.pointerType=='touch'&&board.contains(e.target)&&!$('modal').open){
+ board.setPointerCapture?.(e.pointerId)
+ touches.set(e.pointerId,{x:e.clientX,y:e.clientY})
+ if(touches.size>=2){e.preventDefault();cancelMove();pending=null;pinch={...fingers(),zoom,pan:[...pan]};draw();return}
+}
 if((["marked","end"].includes(mode)&&!board.contains(e.target))||e.button||drag||$('modal').open)return
 let t=e.target,k=t.closest('[data-kind]')?.dataset.kind;if(!k&&!board.contains(t))return
 e.preventDefault();let [x,y]=coords(e),a=t.closest('[data-key]')?.dataset.key,p=get(t.closest('[data-id]')?.dataset.id),w=t.closest('[data-w]')?.dataset.w
+if(!k&&e.pointerType=='touch')a=nearest(e)||a
 if(["marked","end"].includes(mode)){p=null;a=null;w=null}
 drag={time:Date.now(),k,a,p,w,x,y,c:e.clientX,d:e.clientY,s:snap(),px:p?.x,py:p?.y,pan:[...pan],id:e.pointerId}
-if(!a){pending=null;draw()}
+if(!a&&pending){pending=null;draw()}
 }
-document.onpointermove=e=>{let h=drag;if(!h||h.id!=e.pointerId)return;let dx=e.clientX-h.c,dy=e.clientY-h.d;if(!h.moved&&Math.hypot(dx,dy)<5)return;h.moved=true;let [x,y]=coords(e)
+document.onpointermove=e=>{
+if(touches.has(e.pointerId))touches.set(e.pointerId,{x:e.clientX,y:e.clientY})
+if(pinch){
+ if(touches.size>=2){let f=fingers();zoom=scaleTo(pinch.zoom*f.d/pinch.d);pan=[f.x-(pinch.x-pinch.pan[0])*zoom/pinch.zoom,f.y-(pinch.y-pinch.pan[1])*zoom/pinch.zoom];draw()}
+ return
+}
+let h=drag;if(!h||h.id!=e.pointerId)return;let dx=e.clientX-h.c,dy=e.clientY-h.d;if(!h.moved&&Math.hypot(dx,dy)<(e.pointerType=="touch"?9:5))return;h.moved=true;let [x,y]=coords(e)
 if(h.k){if(!h.ghost){h.ghost=document.querySelector('[data-kind="'+h.k+'"] svg').cloneNode(true);h.ghost.classList.add('ghost');document.body.append(h.ghost)}h.ghost.style.left=e.clientX+'px';h.ghost.style.top=e.clientY+'px'}
-else if(h.a){$('temp').setAttribute('d',wirePath(point(h.a),[x,y]))}
+else if(h.a){let b=nearest(e);board.querySelectorAll('.post').forEach(el=>el.classList.toggle('target',el.dataset.key==b||el.dataset.key==h.a));$('temp').setAttribute('d',wirePath(point(h.a),b?point(b):[x,y]))}
 else if(h.p){h.p.x=h.px+x-h.x;h.p.y=h.py+y-h.y;draw()}
 else if(h.w==null){let scale=width/board.clientWidth;pan=[h.pan[0]+dx*scale,h.pan[1]+dy*scale];draw()}}
-document.onpointerup=e=>{let h=drag;if(!h||h.id!=e.pointerId)return;drag=null;h.ghost?.remove()
-if(h.k){let pos=coords(e);if(!h.moved){let spots=[];for(let y of [0,-165,165,-330,330])for(let x of [0,-192,192,-384,384])spots.push([x-pan[0]/zoom,y-pan[1]/zoom]);pos=spots.find(([x,y])=>Math.abs(x*zoom+pan[0])<width/2-70&&Math.abs(y*zoom+pan[1])<height/2-80&&parts.every(p=>Math.abs(x-p.x)>156||Math.abs(y-p.y)>130))||spots[0]}
+document.onpointerup=e=>{if(release(e))return;let h=drag;if(!h||h.id!=e.pointerId)return;drag=null;h.ghost?.remove()
+if(h.k){let pos=coords(e);if(!h.moved){if(zoom>1.3)arrange();let spots=[];for(let y of [0,-165,165,-330,330])for(let x of [0,-192,192,-384,384])spots.push([x-pan[0]/zoom,y-pan[1]/zoom]);pos=spots.find(([x,y])=>Math.abs(x*zoom+pan[0])<width/2-70&&Math.abs(y*zoom+pan[1])<height/2-80&&parts.every(p=>Math.abs(x-p.x)>156||Math.abs(y-p.y)>130));if(!pos){let x=parts.length?Math.max(...parts.map(p=>p.x))+185:0;save();create(h.k,x,0);arrange();return}}
 else if(!board.contains(document.elementFromPoint(e.clientX,e.clientY)))return
 save();create(h.k,...pos)}
 else if(h.a){if(h.moved){let b=nearest(e);if(b)connect(h.a,b);pending=null}else if(pending){connect(pending,h.a);pending=null}else pending=h.a}
 else if(h.p){if(h.moved)save(h.s);else if(h.p.k=='S'&&Date.now()-h.time<550){save();h.p.on=!h.p.on}else edit(h.p)}
 else if(h.w!=null&&!h.moved){save();wires.splice(+h.w,1)}draw()}
-document.onpointercancel=()=>{drag?.ghost?.remove();drag=null;draw()}
+window.addEventListener('blur',()=>{touches.clear();pinch=null;cancelMove();draw()})
+document.onpointercancel=e=>{release(e);cancelMove();draw()}
 board.oncontextmenu=e=>{e.preventDefault();if(mode=="marked"||mode=="end")return;let p=get(e.target.closest('[data-id]')?.dataset.id);if(p)edit(p)}
 $('undo').onclick=()=>restore(past,future);$('redo').onclick=()=>restore(future,past)
 $('trash').onclick=()=>{if(parts.length){save();parts=[];wires=[];pending=null;draw()}}
 $('flow').onclick=()=>{showFlow=!showFlow;draw()}
-$('fit').onclick=()=>{pan=[0,0];zoom=1;draw()}
-for(let id of ['minus','plus'])$(id).onclick=()=>{zoom=Math.min(2,Math.max(.4,zoom+(id=='plus'?.1:-.1)));draw()}
+$('fit').onclick=arrange
+for(let id of ['minus','plus'])$(id).onclick=()=>{zoom=scaleTo(zoom+(id=='plus'?.15:-.15));draw()}
 document.onkeydown=e=>{if(e.key=='Escape'){pending=null;draw()}if(e.ctrlKey&&e.key=='z')$('undo').click()}
 const levels=['基本接線','串並聯','開關控制','電表測量','綜合應用']
 const pool=Array.from({length:5},()=>Array(6))
@@ -201,14 +347,22 @@ function equipment(i){
  for(let id of required(i))counts[id[0]]=(counts[id[0]]||0)+1
  return Object.entries(counts).map(([k,n])=>(k=='E'?'電源或乾電池':names[k])+' × '+n).join('、')
 }
+const sequence=[0,1,1,2,2,3,3,4],maxPoints=12.5
 let bank=[]
 function pick(){
- let shapeCount=2+Math.floor(Math.random()*2),slots=[0,1,2,3,4],pictures=new Set()
- while(pictures.size<shapeCount)pictures.add(slots.splice(Math.floor(Math.random()*slots.length),1)[0])
- bank=pool.map((group,i)=>{let options=group.filter(x=>x!==bank[i]&&!!x[4]===pictures.has(i));return options[Math.floor(Math.random()*options.length)]})
+ const first=Math.random()<.5
+ const pictures=[first]
+ for(let j=0;j<3;j++){const v=Math.random()<.5;pictures.push(v,!v)}
+ pictures.push(!first)
+ const previous=bank
+ bank=sequence.map((level,i)=>{
+  const candidates=pool[level].filter(x=>!!x[4]===pictures[i]&&!previous.includes(x))
+  return candidates[Math.floor(Math.random()*candidates.length)]
+ })
 }
 function required(i){return [...new Set(['E1',...bank[i][2].split(/[ |]/),...(bank[i][3]?['V1']:[])])]}
 // Test all type-preserving assignments, keeping each assignment consistent across branches.
+function basePoints(n){return n?(n==4?4.5:5):maxPoints}
 function grade(i){
  const need=required(i).filter(x=>x[0]!='E'),{used}=network()
  const connected=parts.filter(p=>!'EB'.includes(p.k)&&pins(p.k).some((_,j)=>used.has(key(p,j))))
@@ -223,7 +377,7 @@ function grade(i){
  for(let m of maps){
    const result=evaluateWiring(i,x=>m[x]||x[0]+'?')
    if(result[0]>best[0])best=result
-   if(best[0]==20)break
+   if(best[0]==maxPoints)break
  }
  return [best[0],best[1].replace(/[LSRAPV]\?/g,'').replace(/缺少([^。]*?) 。/g,'缺少$1。')]
 }
@@ -255,7 +409,7 @@ if(!match(loads))return bad('負載的串並聯關係不符。實際通路為 '+
 const states=parts.map(p=>p.on)
 parts.forEach(p=>{if(p.k=='S')p.on=true})
 solve(true)
-let errors=[],lines=[],unit=checks.length?12/checks.length:0,score=checks.length?8:20
+let errors=[],lines=[],score=basePoints(checks.length),unit=checks.length?(maxPoints-score)/checks.length:0
 lines.push('✓ 負載接法　+'+score)
 for(let x of checks){
 let p=get(x),s=incomplete(x)
@@ -283,31 +437,32 @@ return [score,[...errors,...lines.map(t=>'<span class=accent>'+t+'</span>')].joi
 }
 const demos=[['測量燈泡電流','將安培計 A1 與燈泡 L1 串聯，用開關 S1 控制電路的通斷。',['點一下開關 S1，觀察燈泡的變化。','閉合開關，讀取安培計的示數。','點選電源 E1，改變電壓，再比較電流。']],['兩盞燈串聯','用一個開關控制兩盞串聯的燈泡。',['斷開開關，再重新閉合。','點選導線將它拆除，觀察兩燈。','按復原鍵還原接線。']],['測量電阻電壓','用伏特計測量串聯電路中定值電阻兩端的電壓。',['記下伏特計的讀數。','點選電阻 R1，改變阻值。','比較兩次讀數。']]]
 function panel(){
+showPanel()
 $('free').className=mode=='free'?'active':'';$('quiz').className=mode!='free'?'active':''
-let l=$('left'),head=(s,k='list')=>'<h2 class="row">'+icon(k)+s+'</h2>',btn=(id,t,c='')=>'<button id="'+id+'" class="wide '+c+'">'+t+'</button>'
+$('focusTime').textContent='';let l=$('left'),head=(s,k='list')=>'<h2 class="row">'+icon(k)+s+'</h2>',btn=(id,t,c='')=>'<button id="'+id+'" class="wide '+c+'">'+t+'</button>'
 if(mode=='free'){let [name,desc,steps]=demos[demo]
-l.innerHTML=head('實驗指引','book')+'<hr><span class="tag">示範實驗 '+(demo+1)+' / 3</span><h1>'+name+'</h1><p>'+desc+'</p><hr><b>試一試</b>'+steps.map((s,i)=>'<div class="line"><span class="num">'+(i+1)+'</span>'+s+'</div>').join('')+btn('load',icon('reset')+'重載示範')+btn('nextDemo','切換示範')+'<hr><div class="muted">點選兩個接線柱即可連線，點選導線可拆除。</div>'
+l.innerHTML=head('實驗指引','book')+'<section class="topic"><span class="tag">示範實驗　'+(demo+1)+' / 3</span><h1>'+name+'</h1><p>'+desc+'</p></section><b>動手試試</b>'+steps.map((s,i)=>'<div class="line"><span class="num">'+(i+1)+'</span>'+s+'</div>').join('')+btn('nextDemo',icon('swap')+'切換示範','primary')+btn('load',icon('reset')+'重載示範')+'<div class="tip">'+icon('bulb')+'依次點選兩個接線柱即可接線，點一下導線便可拆除。</div>'
 $('load').onclick=()=>sample(demo);$('nextDemo').onclick=()=>sample((demo+1)%3)}
 else if(mode=='ready'){
-l.innerHTML=head('限時測驗')+'<hr><h1>電路連接挑戰</h1><p>題庫有 15 題看圖接線、15 題文字題。每次從五級各抽一題，包含 2 至 3 題看圖接線。每題 20 分，時間到自動提交。</p><label>每題限時　<select id="limit">'+[60,120,180,300,600].map(x=>'<option value="'+x+'" '+(x==limit?'selected':'')+'>'+x/60+' 分鐘</option>').join('')+'</select></label>'+btn('start','開始測驗','primary')+'<hr><small>同類器材編號不計分。每題可用一個電源或一枚乾電池。系統按所有開關閉合時的接線判分。伏特計要直接跨接指定負載。負載接法正確後，開關、電表可分項得分。未接線的多餘器材不扣分。每題只可提交一次。</small>'
+l.innerHTML=head('限時測驗')+'<section class="topic"><span class="tag">從 30 題中隨機抽選</span><h1>電路連接挑戰</h1><p>4 題看圖接線、4 題文字題，由淺入深。每題時間到會自動交卷。</p></section><div class="stats"><div><b>8</b><small>題目</small></div><div><b>12.5</b><small>每題分數</small></div><div><b>100</b><small>滿分</small></div></div><label>每題限時　<select id="limit">'+[60,120,180,300,600].map(x=>'<option value="'+x+'" '+(x==limit?'selected':'')+'>'+x/60+' 分鐘</option>').join('')+'</select></label>'+btn('start','開始測驗','primary')+'<hr><small>同類器材編號不計分。每題可用一個電源或一枚乾電池。系統按所有開關閉合時的接線判分。伏特計要直接跨接指定負載。負載接法正確後，開關、電表可分項得分。未接線的多餘器材不扣分。每題只可提交一次。</small>'
 $('start').onclick=()=>{limit=+$('limit').value;pick();q=0;scores=[];start()}}
 else if(mode=='test'||mode=='marked'){
 let done=mode=='marked',result=scores[q],n=required(q).filter(x=>/^[SAV]/.test(x)).length
-l.innerHTML='<div class="spread"><b>第 '+(q+1)+' / 5 題</b><span id="clock"></span></div><div class="progress"><div style="width:'+((q+1)*20)+'%"></div></div><span class="tag">'+levels[q]+(bank[q][4]?' · 看圖接線':' · 文字題')+'</span><h1>'+bank[q][0]+'</h1>'+questionBody(bank[q])+btn('send',done?(q==4?'查看成績':'下一題'):'提交答案','primary')+(done?'<p style="color:'+(result[0]===20?'var(--mint)':'#ffb49a')+'">'+result[2]+'　'+result[0]+' / 20 分<br>'+result[1]+'</p>':'')+'<hr><small>'+(n?'負載接法 8 分，開關及電表每件 '+(12/n)+' 分':'完整接線 20 分')+'</small><hr><b>所需器材</b><br><small>同類器材不限編號</small><p>'+equipment(q)+'</p><small>累計得分　'+total()+' / 100</small>'
+l.innerHTML='<div class="spread"><b>第 '+(q+1)+' / 8 題</b><span id="clock"></span></div><div class="progress">'+sequence.map((_,j)=>'<i class="'+(scores[j]?(scores[j][0]==maxPoints?'ok':'partial'):j==q?'current':'')+'"></i>').join('')+'</div><span class="tag">'+levels[sequence[q]]+(bank[q][4]?' · 看圖接線':' · 文字題')+'</span><h1>'+bank[q][0]+'</h1>'+questionBody(bank[q])+btn('send',done?(q==7?'查看成績':'下一題'):'提交答案','primary')+(done?'<p style="color:'+(result[0]===maxPoints?'var(--mint)':'#a53924')+'">'+result[2]+'　'+result[0]+' / 12.5 分<br>'+result[1]+'</p>':'')+'<hr><small>'+(n?'負載接法 '+basePoints(n)+' 分，開關及電表每件 '+((maxPoints-basePoints(n))/n)+' 分':'完整接線 12.5 分')+'</small><hr><b>所需器材</b><br><small>同類器材不限編號</small><p>'+equipment(q)+'</p><small>累計得分　'+total()+' / 100</small>'
 if(bank[q][4])$('enlarge').onclick=()=>popup('依圖接線',schematic(bank[q])+'<p>同類器材可互換。電池組可用一個電源代替，電表須注意正負極及量程。</p>',[['返回工作區',()=>{}]])
-$('send').onclick=()=>{if(!done)submit();else if(q==4){mode='end';panel()}else{q++;start()}};if(done)$('clock').textContent='已交卷';else tick()}
-else{l.innerHTML=head('測驗成績')+'<h1 class="accent">'+total()+' / 100 分</h1>'+btn('retry','重新抽題','primary')+scores.map(([s,m],i)=>'<hr><b>'+(i+1)+'. '+bank[i][0]+'　'+s+' / 20 分</b><br><small>'+m+'</small>').join('');$('retry').onclick=ready}
+$('send').onclick=()=>{if(!done)submit();else if(q==7){mode='end';panel()}else{q++;start()}};if(done)$('clock').textContent='已交卷';else tick()}
+else{l.innerHTML=head('測驗成績')+'<h1 class="accent">'+total()+' / 100 分</h1>'+btn('retry','重新抽題','primary')+scores.map(([s,m],i)=>'<details class="result"><summary>'+(i+1)+'. '+bank[i][0]+'　'+s+' 分</summary>'+questionBody(bank[i]).replace('id="enlarge"','class="review"').replace('點圖放大 · 依圖用實物接線','')+'<small>'+m+'</small></details>').join('');$('retry').onclick=ready;l.querySelectorAll('.review').forEach(b=>b.onclick=()=>popup('依圖接線',b.innerHTML,[['返回成績',()=>{}]]))}
 l.scrollTop=0
 }
 function total(){return scores.reduce((s,x)=>s+x[0],0)}
 function ready(){mode='ready';reset();draw();panel()}
 function start(){mode='test';reset();end=Date.now()+limit*1000;draw();panel()}
-function submit(){if(mode!='test')return;drag?.ghost?.remove();drag=null;pending=null;$('modal').close();scores.push([...grade(q),Date.now()>=end?'時間到':'已提交']);mode='marked';draw();panel()}
-function tick(){if(mode!='test')return;let s=Math.ceil((end-Date.now())/1000);if(s<=0)return submit();$('clock').textContent=[Math.floor(s/60),s%60].map(x=>String(x).padStart(2,'0')).join(':')}
+function submit(){if(mode!='test')return;touches.clear();pinch=null;drag?.ghost?.remove();drag=null;pending=null;$('modal').close();scores.push([...grade(q),Date.now()>=end?'時間到':'已提交']);mode='marked';draw();panel()}
+function tick(){if(mode!='test')return;let s=Math.ceil((end-Date.now())/1000);if(s<=0)return submit();$('clock').textContent=[Math.floor(s/60),s%60].map(x=>String(x).padStart(2,'0')).join(':');$('focusTime').textContent=$('clock').textContent}
 setInterval(tick,200)
 let backup
 $('quiz').onclick=()=>{if(mode=='free'){backup=[snap(),pan,zoom,past,future];ready()}}
 $('free').onclick=()=>{if(mode=='free')return;let back=()=>{mode='free';reset();[parts,wires]=JSON.parse(backup[0]);[,pan,zoom,past,future]=backup;draw();panel()};if(['test','marked'].includes(mode))popup('結束測驗？','<p>本次作答進度會清除。</p>',[['結束並返回',back],['繼續測驗',()=>{}]]);else back()}
-$('help').onclick=()=>popup('操作說明','<p>拖曳器材到工作區。點選兩個接線柱或從一端拖到另一端即可接線。同一柱可接多條線，導線交叉處不相連。</p><p>點選導線拆線，點選器材改數值或移除。點一下開關切換通斷，右鍵或長按開關可移除。拖曳空白處移動畫布。</p><p>安培計串聯，伏特計並聯。黑柱接低電勢，兩個紅柱擇一。黃色光點表示傳統電流方向。</p><p>直流簡化模型採用固定燈絲電阻、近似理想安培計及理想伏特計。短路時停止顯示電流。</p>',[['知道了',()=>{}],['下載離線版 HTML',downloadCopy]])
+$('help').onclick=()=>popup('操作說明','<p>點選或拖曳器材到工作區。雙指捏合縮放，點選百分比讓整個電路回到畫面。點選兩個接線柱或從一端拖到另一端即可接線。同一柱可接多條線，導線交叉處不相連。</p><p>點選導線拆線，點選器材改數值或移除。點一下開關切換通斷，右鍵或長按開關可移除。拖曳空白處移動畫布。</p><p>安培計串聯，伏特計並聯。黑柱接低電勢，兩個紅柱擇一。黃色光點表示傳統電流方向。</p><p>直流簡化模型採用固定燈絲電阻、近似理想安培計及理想伏特計。短路時停止顯示電流。</p>',[['知道了',()=>{}],['下載離線版 HTML',downloadCopy]])
 resize();sample(0)
 </script></html>

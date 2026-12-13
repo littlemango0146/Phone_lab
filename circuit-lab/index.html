@@ -193,14 +193,61 @@ main.focus{grid-template-columns:1fr;grid-template-rows:1fr}main.focus aside{dis
  #expand,#trash{padding:4px}#trash{font-size:0;gap:0}
  main.sheet #left{width:min(390px,85vw);top:0;max-height:100%;border-radius:0 18px 18px 0}
 }
+#advanced.active{background:linear-gradient(115deg,#008f83,#00736f)}
+nav button{padding-inline:17px}
+main.study{display:block;overflow:auto;background:radial-gradient(circle,#c6d3ed 1px,transparent 1.4px) center/23px 23px,#f0f5ff;overscroll-behavior:contain}
+main.study>:not(#study){display:none!important}
+#study{max-width:780px;padding:clamp(16px,4vh,42px) 20px;margin:auto}
+#study h1{font-size:clamp(21px,2.4vw,29px);margin:7px 0}
+#study .progress{margin:12px 0 16px}
+#study .tag,.target{background:#d9f8f2;color:#00665d}
+#study .card{padding:clamp(16px,3vw,30px);border:1px solid #dfe6fd;border-radius:22px;background:#fff;box-shadow:0 10px 38px #34417110}
+#study .hero{background:linear-gradient(120deg,#3934b6,#6058ea 60%,#288bce);border-radius:18px;padding:22px;color:white;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-58px;top:-96px;border:24px solid #ffffff20;width:190px;height:190px;border-radius:50%;box-shadow:0 0 0 22px #ffffff12}
+#study .hero h1{margin-top:0}.hero div{font-weight:500;position:relative;z-index:1}
+#study .guide{display:flex;align-items:center;gap:14px;margin:17px 0}
+.guide .num{display:flex;align-items:center;justify-content:center;width:45px;height:45px;border-radius:14px}
+.guide small{display:block}
+#study .display{display:block;margin:4px auto 10px;width:100%;max-width:520px;max-height:36vh}
+#study .tag{font-size:14px}
+.answerBox{display:flex;align-items:center;gap:10px;justify-content:center;margin:15px 0 0}
+.answerBox label{display:flex;align-items:center;border:2px solid #bec7ea;background:#f8faff;border-radius:13px;padding:3px 14px;min-width:0;flex:1}
+.answerBox label:focus-within{border-color:var(--blue)}
+.answerBox input{font:600 21px/42px Arial;color:var(--ink);outline:none;border:none;background:none;width:100%;min-width:0;user-select:text;-webkit-user-select:text}
+.answerBox input::placeholder{font-size:16px;font-weight:400}
+.answerBox button{min-height:52px;padding:10px 22px}
+#study .feedback{padding:13px 15px;border-radius:14px;background:#e6faf4;color:#006756}
+#study .feedback.miss{background:#fff1df;color:#963a09}
+#study .feedback p{margin:4px 0;color:inherit}
+#study .result svg{max-height:235px}
+#study .muted{margin:12px 0 0}
+.target{padding:10px 12px;border-radius:12px;font-weight:700;margin-bottom:12px}
+#study .values{display:flex;gap:9px;margin:14px 0}
+.values div{flex:1;padding:13px 5px;text-align:center;border-radius:14px;background:#edf2ff}
+.values div:nth-child(2){background:#e2f8f4}.values div:nth-child(3){background:#fff1d2}
+.values b{display:block;font-size:21px}
+#study .err{color:#bc302d;font-weight:600}
+#study .goal{padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
+@media(min-width:651px) and (max-width:1000px){nav button{padding-inline:10px;font-size:15px}header strong.row{font-size:17px}#help span,nav svg{display:none}header{padding:0 10px}}
+@media(max-width:750px){header strong.row{font-size:0;gap:0}nav{transform:none;position:static}header{justify-content:space-between}nav button{padding:4px 9px;font-size:14px}header #help{padding:0;width:36px;border:none}nav svg,#help span{display:none}}
+@media(max-width:650px),(max-width:960px) and (max-height:510px){
+ #study{padding:10px}#study .card{padding:13px;border-radius:17px}#study p{line-height:1.55;margin:6px 0 9px}
+ #study .display{max-height:38dvh}#study .hero{padding:16px}
+ #study .progress{margin:7px 0 10px}
+ .answerBox button{padding-inline:12px}.answerBox{gap:7px}
+ #study .values b{font-size:17px}
+ #study .tag{font-size:13px}
+}
+@media(max-width:360px){nav button{font-size:13px;padding-inline:5px}}
+@media(max-height:500px) and (orientation:landscape){#study{max-width:800px}#study .display{float:left;width:48%;max-height:61dvh;margin-right:15px}.card:after{content:"";display:block;clear:both}.answerBox{margin-top:8px}#study .wide{clear:both}}
 </style>
-<header><strong class="row"><span class="logo row" data-i="bolt"></span>電路實驗室</strong><nav><button id="free" data-i="lab">自由實驗</button><button id="quiz" data-i="list">限時測驗</button></nav><button id="help" aria-label="操作說明" data-i="help"><span>操作說明</span></button></header>
-<main><div id="quick"></div><button id="shade" aria-label="返回工作區"></button><aside id="left"></aside><section id="desk"><svg id="board"></svg><span id="focusTime"></span><div id="status"></div><button id="expand" data-i="expand" title="放大工作區"></button><button id="trash" data-i="trash">清空</button><div id="hint" hidden></div>
+<header><strong class="row"><span class="logo row" data-i="bolt"></span>電路實驗室</strong><nav><button id="free" data-i="lab">自由實驗</button><button id="quiz" data-i="list">限時測驗</button><button id="advanced" data-i="bolt">進階挑戰</button></nav><button id="help" aria-label="操作說明" data-i="help"><span>操作說明</span></button></header>
+<main><section id="study" hidden></section><div id="quick"></div><button id="shade" aria-label="返回工作區"></button><aside id="left"></aside><section id="desk"><svg id="board"></svg><span id="focusTime"></span><div id="status"></div><button id="expand" data-i="expand" title="放大工作區"></button><button id="trash" data-i="trash">清空</button><div id="hint" hidden></div>
 <div class="bar"><button id="undo" data-i="undo" title="復原"></button><button id="redo" data-i="redo" title="重做"></button><div class="div"></div><button id="minus" data-i="minus" title="縮小"></button><button id="fit" title="完整顯示電路">100%</button><button id="plus" data-i="plus" title="放大"></button><div class="div"></div><button id="flow" data-i="flow" class="accent">電流</button></div></section>
 <aside id="rack"><h2 class="row" data-i="box">實驗器材</h2><div class="tiles" id="tiles"></div><div class="muted row" data-i="hand">點一下或拖入工作區</div></aside></main><dialog id="modal"></dialog>
 <script>
 const offline='<!doctype html>'+document.documentElement.outerHTML
-function downloadCopy(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([offline],{type:'text/html;charset=utf-8'}));a.download='電路實驗室_v4_1.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function downloadCopy(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([offline],{type:'text/html;charset=utf-8'}));a.download='電路實驗室_v5.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 const $=id=>document.getElementById(id),paths={expand:'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',collapse:'M4 9h5V4m6 0v5h5M9 20v-5H4m11 5v-5h5',bulb:'M9 18c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 22h4M12 14V9',swap:'M3 7h15l-3-3M21 17H6l3 3',bolt:'M14 2 4 14h7l-1 8 10-13h-7Z',lab:'M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M7 14h10',list:'M9 5H5v16h14V5h-4M9 3h6v4H9zM8 12h8M8 16h6',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17v.2',trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',undo:'M9 5 3 11l6 6M3 11h11q7 0 7 8',redo:'M15 5l6 6-6 6m6-6H10q-7 0-7 8',minus:'M5 12h14',plus:'M5 12h14M12 5v14',flow:'M2 12h5l3-9 4 18 3-9h5',box:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5',hand:'M5 4l15 9-7 1-4 7z',book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',close:'M6 6l12 12M6 18 18 6'}
 const icon=k=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
 document.querySelectorAll('[data-i]').forEach(e=>{e.insertAdjacentHTML('afterbegin',icon(e.dataset.i));if(e.title)e.setAttribute('aria-label',e.title)})
@@ -416,7 +463,7 @@ $('trash').onclick=()=>{if(parts.length){save();parts=[];wires=[];pending=null;d
 $('flow').onclick=()=>{showFlow=!showFlow;draw()}
 $('fit').onclick=arrange
 for(let id of ['minus','plus'])$(id).onclick=()=>{zoom=scaleTo(zoom+(id=='plus'?.15:-.15));draw()}
-document.onkeydown=e=>{if(e.key=='Escape'){closeSheet();pending=null;draw()}if(e.ctrlKey&&e.key=='z')$('undo').click()}
+document.onkeydown=e=>{if(e.key=='Escape'){closeSheet();pending=null;draw()}if(e.ctrlKey&&e.key=='z'&&!stage.classList.contains('study'))$('undo').click()}
 const levels=['基本接線','串並聯','開關控制','電表測量','綜合應用']
 const pool=Array.from({length:5},()=>Array(6))
 pool[0][2]=['電阻回路','將一個定值電阻直接接在電源兩端。','R1']
@@ -488,7 +535,7 @@ function questionBody(item){
 function equipment(i){
  let counts={}
  for(let id of required(i))counts[id[0]]=(counts[id[0]]||0)+1
- return Object.entries(counts).map(([k,n])=>(k=='E'?'電源或乾電池':names[k])+' × '+n).join('、')
+ return Object.entries(counts).map(([k,n])=>(k=='E'&&!advanced?'電源或乾電池':names[k])+' × '+n).join('、')
 }
 const sequence=[0,1,1,2,2,3,3,4],maxPoints=12.5
 let bank=[]
@@ -579,9 +626,125 @@ parts.forEach((p,j)=>p.on=states[j]);solve()
 return [score,[...errors,...lines.map(t=>'<span class=accent>'+t+'</span>')].join('<br>')]
 }
 const demos=[['測量燈泡電流','將安培計 A1 與燈泡 L1 串聯，用開關 S1 控制電路的通斷。',['點一下開關 S1，觀察燈泡的變化。','閉合開關，讀取安培計的示數。','點選電源 E1，改變電壓，再比較電流。']],['兩盞燈串聯','用一個開關控制兩盞串聯的燈泡。',['斷開開關，再重新閉合。','點選導線將它拆除，觀察兩燈。','按復原鍵還原接線。']],['測量電阻電壓','用伏特計測量串聯電路中定值電阻兩端的電壓。',['記下伏特計的讀數。','點選電阻 R1，改變阻值。','比較兩次讀數。']]]
+let advanced=false
+const rand=a=>a[Math.floor(Math.random()*a.length)],round=n=>+n.toFixed(6)
+function meterFace(t){
+ const {unit,step,range}=t,scales=unit=='A'?[0.6,3]:[3,15]
+ const pos=(i,r)=>{let a=(i/30-.5)*1.96;return [240+r*Math.sin(a),260-r*Math.cos(a)]}
+ let svg='<svg class="display" viewBox="0 0 480 340" role="img" aria-label="雙量程指針電表"><rect x="7" y="6" width="466" height="328" rx="26" fill="#263859"/><rect x="20" y="19" width="440" height="251" rx="16" fill="#fcfcf6"/>'
+ for(let i=0;i<=30;i++){
+  svg+=line(...pos(i,207),...pos(i,i%5?194:184),'#1e2b44',i%5?1.7:3)
+  if(i%5==0)for(let j of [0,1]){
+   let [x,y]=pos(i,j?134:164)
+   svg+=txt(x,y+6,round(scales[j]*i/30),19,j?'#195bac':'#182947')
+  }
+ }
+ svg+=txt(240,198,unit,36,'#172a46')+line(240,260,...pos(step,210),'#e63939',3.3)+'<circle cx="240" cy="260" r="9" fill="#172a46"/>'
+ ;[0,...scales].forEach((value,i)=>{
+ let x=55+i*151
+ svg+='<circle cx="'+x+'" cy="302" r="16" fill="'+(i?'#fb5146':'#111827')+'" stroke="'+(!i||value===range?'#ffde65':'#91a1b9')+'" stroke-width="'+(!i||value===range?4:1)+'"/>'+txt(x+51,309,i?value+' '+unit:'−',18,'#ffffff')
+ if(!i||value===range)svg+=line(x,302,x,336,i?'#e7443b':'#0a1427',8)
+ })
+ return svg+'</svg>'
+}
+function makeAdvanced(){
+ const meter=unit=>{
+  let range=rand(unit=='A'?[.6,3]:[3,15]),step=rand([3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24,26,27,28,29]),value=round(range*step/30)
+  return {type:'讀錶',name:unit=='A'?'安培計讀數':'伏特計讀數',prompt:'觀察下方已接線的接線柱，讀出指針所示的'+(unit=='A'?'電流':'電壓')+'。',unit,range,step,value,explain:'所選量程為 '+range+' '+unit+'，全量程共 30 小格。每格為 '+range+' ÷ 30 = '+round(range/30)+' '+unit+'。指針在第 '+step+' 格，讀數為 '+value+' '+unit+'。'}
+ }
+ const ohm=k=>{
+  let R=rand([5,8,10,12,15,20,25,30,40,50,60]),I=rand([.04,.05,.08,.1,.12,.15,.2,.25,.3,.4]),U=round(R*I)
+  let units=['A','V','Ω'],values=[I,U,R],labels=['電流','電壓','電阻'],milli=k!==0&&Math.random()<.5
+  let facts=[milli?round(1000*I)+' mA':I+' A',U+' V',R+' Ω']
+  let prompt=['一個 '+R+' Ω 的電阻兩端電壓為 '+U+' V。求通過它的電流。','通過 '+R+' Ω 電阻的電流為 '+facts[0]+'。求電阻兩端的電壓。','電阻兩端電壓為 '+U+' V，通過它的電流為 '+facts[0]+'。求電阻值。'][k]
+  facts[k]='? '+units[k]
+  return {type:'歐姆定律',name:'求'+labels[k],prompt,facts,value:values[k],unit:units[k],explain:(milli?facts[0]+' = '+I+' A。':'')+['I = U ÷ R = '+U+' ÷ '+R,'U = I × R = '+I+' × '+R,'R = U ÷ I = '+U+' ÷ '+I][k]+' = '+values[k]+' '+units[k]+'。'}
+ }
+ bank=[meter('A'),meter('V'),ohm(0),ohm(1),ohm(2)]
+ for(let i=0;i<3;i++){
+  const [E,R,P]=rand([
+   [[3,10,20],[6,20,40],[6,10,20],[9,20,10],[4.5,15,30],[12,30,50]],
+   [[3,10,20],[6,20,30],[6,10,20],[3,15,10],[9,30,15],[12,40,60]],
+   [[6,10,20],[9,20,10],[6,20,40],[12,30,10],[9,10,20],[12,20,40]]
+  ][i])
+  const goal=round([E/(R+P),E/R+E/P,E*R/(R+P)][i]),unit=i==2?'V':'A'
+  const title=['串聯限流','並聯總電流','串聯分壓'][i],text=['將兩個電阻串聯，用安培計測量回路電流','將兩個電阻並聯，用安培計測量幹路電流','將兩個電阻串聯，用伏特計直接測量定值電阻兩端的電壓'][i]
+  const desc=E+' V 電源、'+R+' Ω 定值電阻，另加一個可變電阻。'+text+'，調至 '+goal+' '+unit+'。'
+  const item=[title,desc,['A1 R1 P1','A1 R1|A1 P1','R1 P1'][i],i==2?'R1':null]
+  Object.assign(item,{type:'實物挑戰',E,R,P,goal,unit,explain:[
+   '總電阻為 '+E+' ÷ '+goal+' = '+(R+P)+' Ω。可變電阻為 '+(R+P)+' − '+R+' = '+P+' Ω。',
+   '定值電阻的電流為 '+E+' ÷ '+R+' = '+round(E/R)+' A。另一支路的電流為 '+goal+' − '+round(E/R)+' = '+round(E/P)+' A，可變電阻為 '+E+' ÷ '+round(E/P)+' = '+P+' Ω。',
+   '電流為 '+goal+' ÷ '+R+' = '+round(goal/R)+' A。可變電阻分得 '+(E-goal)+' V，阻值為 '+(E-goal)+' ÷ '+round(goal/R)+' = '+P+' Ω。'
+  ][i]})
+  bank.push(item)
+ }
+}
+function checkAdvanced(){
+ const t=bank[q]
+ if(q<5){
+  const raw=$('response').value.trim().normalize('NFKC').replace(',','.')
+  const valid=/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw)&&Number.isFinite(+raw)
+  const correct=valid&&Math.abs(Number(raw)-t.value)<1e-8
+  return [correct?12.5:0,(valid?'作答 '+Number(raw)+' '+t.unit:'未填有效數值')+'。'+(correct?'正確！':'正確答案為 '+t.value+' '+t.unit+'。')+'<br>'+t.explain]
+ }
+ let [score,feedback]=grade(q)
+ solve()
+ const used=new Set(wires.flat()),part=k=>parts.find(p=>p.k==k&&used.has(key(p,0)))
+ const E=part('E'),R=part('R'),M=part(t.unit),P=part('P')
+ const circuit=score===12.5
+ const specified=E?.v===t.E&&R?.v===t.R
+ const achieved=circuit&&specified&&P?.v===t.P&&Math.abs(M.u-t.goal)<.0001
+ let points=circuit?7.5:score>0?3:0
+ if(circuit&&specified)points+=2
+ if(achieved)points+=3
+ let reason=!circuit?feedback.split('<br>')[0]:!specified?'請核對電源電壓和定值電阻。':!achieved?'電路正確，讀數未達目標。':'接線與讀數均正確。'
+ return [points,reason+'<br>接線 '+(circuit?7.5:score?3:0)+' 分 · 設定 '+(circuit&&specified?2:0)+' 分 · 讀數 '+(achieved?3:0)+' 分<br>'+t.explain]
+}
+function visual(t){
+ if(t.range)return meterFace(t)
+ if(t.facts)return '<div class="values">'+t.facts.map((v,i)=>'<div><small>'+['電流 I','電壓 U','電阻 R'][i]+'</small><b>'+v+'</b></div>').join('')+'</div>'
+ return ''
+}
+function studyPanel(){
+ const box=$('study')
+ box.scrollTop=stage.scrollTop=0
+ if(mode=='ready'){
+  box.innerHTML='<div class="card"><section class="hero"><h1>進階電路挑戰</h1><div>8 題　·　每題 12.5 分　·　滿分 100 分</div></section>'+[['flow','01–02　指針電表','辨認接線柱，選用正確刻度讀取電流和電壓。'],['bolt','03–05　歐姆定律','求電流、電壓和電阻，留意 mA 與 A 的換算。'],['lab','06–08　實物接線','調節可變電阻，完成串聯限流、並聯總電流和分壓挑戰。']].map(([ic,title,body])=>'<div class="guide"><span class="num">'+icon(ic)+'</span><div><b>'+title+'</b><small>'+body+'</small></div></div>').join('')+'<hr><div class="spread"><label for="limit">每題限時</label><select id="limit">'+[60,120,180,300,600].map(x=>'<option value="'+x+'" '+(x==limit?'selected':'')+'>'+x/60+' 分鐘</option>').join('')+'</select></div><button class="wide primary" id="start">開始挑戰</button><p class="muted">每題獨立計時，時間到自動提交。交卷後可查看解題步驟。</p></div>'
+  $('start').onclick=()=>{limit=+$('limit').value;makeAdvanced();q=0;scores=[];start()}
+ }else if(mode=='end'){
+  box.innerHTML='<div class="card"><section class="hero"><h1>挑戰成績　'+total()+' / 100 分</h1><div>展開題目查看作答及計算步驟</div></section>'+bank.map((t,i)=>'<details class="result"><summary>'+(i+1)+'．'+(t.name||t[0])+'　'+scores[i][0]+' / 12.5 分</summary><p>'+(t.prompt||t[1])+'</p>'+visual(t)+'<p>'+scores[i][1]+'</p></details>').join('')+'<button id="retry" class="primary wide">再挑戰一次</button></div>'
+  $('retry').onclick=ready
+ }else{
+  const t=bank[q],done=mode=='marked',s=scores[q]
+  box.innerHTML='<div class="card"><div class="spread"><b>第 '+(q+1)+' / 8 題　<span class="tag">'+t.type+'</span></b><span id="clock">'+(done?'已交卷':'')+'</span></div><div class="progress">'+sequence.map((_,j)=>'<i class="'+(scores[j]?scores[j][0]==12.5?'ok':'partial':q==j?'current':'')+'"></i>').join('')+'</div><h1>'+t.name+'</h1><p>'+t.prompt+'</p>'+visual(t)+(done?'<div class="feedback '+(s[0]?'':'miss')+'"><b>'+s[2]+'　'+s[0]+' / 12.5 分</b><p>'+s[1]+'</p></div><button class="primary wide" id="advance">'+(q===4?'進入實物接線':'下一題')+'</button>':'<form id="numeric" class="answerBox"><label><input id="response" aria-label="答案數值" inputmode="decimal" type="text" autocomplete="off" maxlength="16" placeholder="輸入數值"><b>'+t.unit+'</b></label><button class="primary" type="submit">提交答案</button></form><div class="err" role="alert" id="errorMsg"></div>')+'<p class="muted">累計得分　'+total()+' / 100</p></div>'
+  if(done)$('advance').onclick=()=>{q++;start()}
+  else{
+   $('numeric').onsubmit=e=>{e.preventDefault();if(!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test($('response').value.trim().normalize('NFKC').replace(',','.'))){$('errorMsg').textContent='請只填數值，單位已列在右側。';return}submit()}
+   tick()
+  }
+ }
+}
+function changeMode(want){
+ if(mode!='free'&&advanced==want)return
+ function go(){
+  if(mode=='free')backup=[snap(),pan,zoom,past,future]
+  advanced=want;ready()
+ }
+ if(['test','marked'].includes(mode))popup('切換模式？','<p>本輪作答進度會清除。</p>',[['切換模式',go],['繼續作答',()=>{}]])
+ else go()
+}
+
 function panel(){
 showPanel()
-$('free').className=mode=='free'?'active':'';$('quiz').className=mode!='free'?'active':''
+$('free').className=mode=='free'?'active':'';$('quiz').className=mode!='free'&&!advanced?'active':''
+$('advanced').className=advanced?'active':''
+const studying=advanced&&(['ready','end'].includes(mode)||q<5)
+stage.classList.toggle('study',studying)
+$('study').hidden=!studying
+$('study').innerHTML=''
+if(studying){
+ closeSheet();stage.dataset.mode='advanced';$('left').innerHTML='';$('quick').innerHTML='';studyPanel();return
+}
 $('focusTime').textContent='';let l=$('left'),head=(s,k='list')=>'<h2 class="row">'+icon(k)+s+'</h2>',btn=(id,t,c='')=>'<button id="'+id+'" class="wide '+c+'">'+t+'</button>'
 if(mode=='free'){let [name,desc,steps]=demos[demo]
 l.innerHTML=head('實驗指引','book')+'<section class="topic"><span class="tag">示範實驗　'+(demo+1)+' / 3</span><h1>'+name+'</h1><p>'+desc+'</p></section><b>動手試試</b>'+steps.map((s,i)=>'<div class="line"><span class="num">'+(i+1)+'</span>'+s+'</div>').join('')+btn('nextDemo',icon('swap')+'切換示範','primary')+btn('load',icon('reset')+'重載示範')+'<div class="tip">'+icon('bulb')+'依次點選兩個接線柱即可接線，點一下導線便可拆除。</div>'
@@ -591,21 +754,26 @@ l.innerHTML=head('限時測驗')+'<section class="topic"><span class="tag">從 3
 $('start').onclick=()=>{limit=+$('limit').value;pick();q=0;scores=[];start()}}
 else if(mode=='test'||mode=='marked'){
 let done=mode=='marked',result=scores[q],n=required(q).filter(x=>/^[SAV]/.test(x)).length
-l.innerHTML='<div class="spread"><b>第 '+(q+1)+' / 8 題</b><span id="clock"></span></div><div class="progress">'+sequence.map((_,j)=>'<i class="'+(scores[j]?(scores[j][0]==maxPoints?'ok':'partial'):j==q?'current':'')+'"></i>').join('')+'</div><span class="tag">'+levels[sequence[q]]+(bank[q][4]?' · 看圖接線':' · 文字題')+'</span><h1>'+bank[q][0]+'</h1>'+questionBody(bank[q])+btn('send',done?(q==7?'查看成績':'下一題'):'提交答案','primary')+(done?'<p style="color:'+(result[0]===maxPoints?'var(--mint)':'#a53924')+'">'+result[2]+'　'+result[0]+' / 12.5 分<br>'+result[1]+'</p>':'')+'<hr><small>'+(n?'負載接法 '+basePoints(n)+' 分，開關及電表每件 '+((maxPoints-basePoints(n))/n)+' 分':'完整接線 12.5 分')+'</small><hr><b>所需器材</b><br><small>同類器材不限編號</small><p>'+equipment(q)+'</p><small>累計得分　'+total()+' / 100</small>'
+l.innerHTML='<div class="spread"><b>第 '+(q+1)+' / 8 題</b><span id="clock"></span></div><div class="progress">'+sequence.map((_,j)=>'<i class="'+(scores[j]?(scores[j][0]==maxPoints?'ok':'partial'):j==q?'current':'')+'"></i>').join('')+'</div><span class="tag">'+(advanced?'進階 · 實物接線':levels[sequence[q]]+(bank[q][4]?' · 看圖接線':' · 文字題'))+'</span><h1>'+bank[q][0]+'</h1>'+(advanced?'<div class="target">目標讀數　'+bank[q].goal+' '+bank[q].unit+'</div>':'')+questionBody(bank[q])+btn('send',done?(q==7?'查看成績':'下一題'):'提交答案','primary')+(done?'<p style="color:'+(result[0]===maxPoints?'var(--mint)':'#a53924')+'">'+result[2]+'　'+result[0]+' / 12.5 分<br>'+result[1]+'</p>':'')+'<hr><small>'+(advanced?'接線 7.5 分、指定設定 2 分、達標 3 分。點選器材可改數值。':n?'負載接法 '+basePoints(n)+' 分，開關及電表每件 '+((maxPoints-basePoints(n))/n)+' 分':'完整接線 12.5 分')+'</small><hr><b>所需器材</b><br><small>同類器材不限編號</small><p>'+equipment(q)+'</p><small>累計得分　'+total()+' / 100</small>'
 if(bank[q][4])$('enlarge').onclick=()=>popup('依圖接線',schematic(bank[q])+'<p>同類器材可互換。電池組可用一個電源代替，電表須注意正負極及量程。</p>',[['返回工作區',()=>{}]])
 $('send').onclick=()=>{if(!done)submit();else if(q==7){mode='end';panel()}else{q++;start()}};if(done)$('clock').textContent='已交卷';else tick()}
 else{l.innerHTML=head('測驗成績')+'<h1 class="accent">'+total()+' / 100 分</h1>'+btn('retry','重新抽題','primary')+scores.map(([s,m],i)=>'<details class="result"><summary>'+(i+1)+'. '+bank[i][0]+'　'+s+' 分</summary>'+questionBody(bank[i]).replace('id="enlarge"','class="review"').replace('點圖放大 · 依圖用實物接線','')+'<small>'+m+'</small></details>').join('');$('retry').onclick=ready;l.querySelectorAll('.review').forEach(b=>b.onclick=()=>popup('依圖接線',b.innerHTML,[['返回成績',()=>{}]]))}
-l.scrollTop=0;mobilePanel()
+l.scrollTop=0;mobilePanel();if(advanced&&mode=='marked'&&mobile.matches)openSheet()
 }
 function total(){return scores.reduce((s,x)=>s+x[0],0)}
 function ready(){mode='ready';reset();draw();panel()}
-function start(){mode='test';reset();end=Date.now()+limit*1000;draw();panel()}
-function submit(){if(mode!='test')return;touches.clear();pinch=null;drag?.ghost?.remove();drag=null;pending=null;$('modal').close();scores.push([...grade(q),Date.now()>=end?'時間到':'已提交']);mode='marked';draw();panel()}
+function start(){mode='test';reset()
+if(advanced&&q>=5){
+ const t=bank[q]
+ create('E',-145,-128).v=t.E;create('R',145,-128).v=t.R
+}
+end=Date.now()+limit*1000;draw();panel()}
+function submit(){if(mode!='test')return;touches.clear();pinch=null;drag?.ghost?.remove();drag=null;pending=null;$('modal').close();scores.push([...(advanced?checkAdvanced():grade(q)),Date.now()>=end?'時間到':'已提交']);mode='marked';draw();panel()}
 function tick(){if(mode!='test')return;let s=Math.ceil((end-Date.now())/1000);if(s<=0)return submit();$('clock').textContent=[Math.floor(s/60),s%60].map(x=>String(x).padStart(2,'0')).join(':');$('focusTime').textContent=$('clock').textContent;if($('miniTime'))$('miniTime').textContent=$('clock').textContent}
 setInterval(tick,200)
 let backup
-$('quiz').onclick=()=>{if(mode=='free'){backup=[snap(),pan,zoom,past,future];ready()}}
-$('free').onclick=()=>{if(mode=='free')return;let back=()=>{mode='free';reset();[parts,wires]=JSON.parse(backup[0]);[,pan,zoom,past,future]=backup;draw();panel()};if(['test','marked'].includes(mode))popup('結束測驗？','<p>本次作答進度會清除。</p>',[['結束並返回',back],['繼續測驗',()=>{}]]);else back()}
+$('quiz').onclick=()=>changeMode(false);$('advanced').onclick=()=>changeMode(true)
+$('free').onclick=()=>{if(mode=='free')return;let back=()=>{advanced=false;mode='free';reset();[parts,wires]=JSON.parse(backup[0]);[,pan,zoom,past,future]=backup;draw();panel()};if(['test','marked'].includes(mode))popup('結束測驗？','<p>本次作答進度會清除。</p>',[['結束並返回',back],['繼續測驗',()=>{}]]);else back()}
 $('help').onclick=()=>popup('操作說明','<p>點選或拖曳器材到工作區。手機上可以先點接線柱，再點另一件器材的主體選擇接線柱。雙指捏合縮放，點選百分比讓整個電路回到畫面。點選兩個接線柱或從一端拖到另一端即可接線。同一柱可接多條線，導線交叉處不相連。</p><p>點選導線拆線，點選器材改數值或移除。點一下開關切換通斷，右鍵或長按開關可移除。拖曳空白處移動畫布。</p><p>安培計串聯，伏特計並聯。黑柱接低電勢，兩個紅柱擇一。黃色光點表示傳統電流方向。</p><p>直流簡化模型採用固定燈絲電阻、近似理想安培計及理想伏特計。短路時停止顯示電流。</p>',[['知道了',()=>{}],['下載離線版 HTML',downloadCopy]])
 resize();sample(0)
 </script></html>

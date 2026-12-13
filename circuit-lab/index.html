@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>電路實驗室</title>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>電路實驗室</title>
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#1d294b;--muted:#586887;--line:#dde5f4;--blue:#5349eb;--mint:#007d65;--shadow:0 6px 20px #2c4d9912,0 1px 3px #34417109;--hdr:76px;--pad:clamp(16px,1.55vw,26px)}
 body{margin:0;color:var(--ink);background:#f2f6ff;font:16px/1.6 "PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
@@ -102,14 +102,105 @@ main.focus{grid-template-columns:1fr;grid-template-rows:1fr}main.focus aside{dis
 #focusTime{display:none}main.focus #focusTime:not(:empty){display:block;position:absolute;top:20px;left:50%;transform:translateX(-50%);background:#fff1cd;color:#964700;font:bold 20px/40px monospace;border-radius:12px;padding:0 12px}
 #rack{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 @media(max-width:650px){main.focus #focusTime:not(:empty){top:58px}}
+#quick,#shade,#dismiss{display:none}
+@media (max-width:650px),(max-width:960px) and (max-height:510px){
+ :root{--hdr:54px;--safeL:env(safe-area-inset-left,0px);--safeR:env(safe-area-inset-right,0px);--safeT:env(safe-area-inset-top,0px);--safeB:env(safe-area-inset-bottom,0px)}
+ body{height:100vh;height:100dvh;overflow:hidden;padding:var(--safeT) var(--safeR) var(--safeB) var(--safeL);background:#fff;-webkit-text-size-adjust:100%}
+ header{height:var(--hdr);padding:0 10px;gap:4px;box-shadow:none}
+ header strong.row{font-size:16px;gap:6px;letter-spacing:0;white-space:nowrap}
+ .logo{width:30px;height:30px;border-radius:10px}.logo svg{width:20px}
+ nav{position:static;transform:none;padding:2px;gap:0;border-radius:13px}
+ nav button{min-height:40px;font-size:14px;padding:4px 10px;border-radius:11px}
+ nav svg,#help span{display:none}#help{width:42px;padding:0;border:none}
+ main{position:relative;display:grid;min-height:0;height:calc(100% - var(--hdr));grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+ #left{display:none;max-height:none;min-height:0}
+ #quick{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:4px 10px;background:#fff;border-bottom:1px solid var(--line);z-index:1}
+ #quick .row{gap:6px;justify-content:space-between}
+ #quick button{font-size:14px;min-height:44px;padding:6px 10px;gap:5px}
+ #quick button svg{flex:none}
+ #quick .read{background:#f0efff;color:#493bce}
+ #quick .prompt{width:100%;text-align:left;justify-content:flex-start;padding:4px 8px;line-height:1.45;color:#33436b;background:#f3f6ff;gap:12px}
+ #quick .prompt span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-weight:500;flex:1}
+ #quick .prompt>svg:first-child{width:38%!important;height:74px;padding:3px}
+ #quick .prompt>svg:last-child{color:#6553ef}
+ #quick b{font-size:15px}
+ #quick .time{color:#a34810;font:bold 17px/1.5 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+ #quick .short{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0;padding:0 3px}
+ #quick .score{color:var(--mint);font-size:15px}
+ #quick .score.wrong{color:#b43e23}
+ #desk{min-height:0;display:grid;grid-template-rows:44px minmax(0,1fr) 48px;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;padding:0;gap:0}
+ #board{grid-area:2/1/3/-1;min-height:0;overflow:hidden}
+ #status,#expand,#trash,.bar{position:static;box-shadow:none;transform:none}
+ #status{grid-area:1/1;justify-self:start;margin-left:10px;padding:5px 9px;min-height:32px;gap:7px;line-height:1.25;font-size:13px}
+ #expand,#trash{border:none;background:transparent;min-width:44px;padding:6px 10px;font-size:14px}
+ #expand{grid-area:1/2}#trash{grid-area:1/3;margin-right:3px}
+ .bar{grid-area:3/1/4/-1;justify-content:space-evenly;gap:0;padding:2px 6px;border-radius:0;border-width:1px 0;background:#ffffffed}
+ .bar button{height:44px;min-width:44px;padding:4px 7px;font-size:14px}
+ .bar .div{margin:0 2px}
+ #hint{top:45px;padding:5px 11px;font-size:13px}
+ #rack{grid-column:1;grid-row:3;padding:6px 8px;min-height:0;border:none;overflow:hidden}
+ #rack h2,#rack .muted{display:none}
+ .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0}
+ .tile{height:clamp(54px,8.35dvh,75px);padding:2px 3px;gap:0;border-radius:11px;font-size:14px;line-height:1.25}
+ .tile svg{height:calc(100% - 19px);width:100%;filter:drop-shadow(0 2px 1px #26356624)}
+ .tile:after{font-size:14px;line-height:14px;width:14px;height:14px;top:3px;right:3px}
+ #quick .read svg{width:17px}
+ main.focus{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr)}
+ main.focus #quick,main.focus #rack{display:none}
+ main.focus #desk{grid-area:1/1/-1/-1}
+ main.focus #focusTime:not(:empty){top:6px;left:auto;right:136px;transform:none;font-size:15px;line-height:30px;padding:0 6px}
+ main[data-mode=ready],main[data-mode=end]{display:block}
+ main:is([data-mode=ready],[data-mode=end]) :is(#quick,#desk,#rack){display:none}
+ main:is([data-mode=ready],[data-mode=end]) #left{display:block;width:100%;height:100%;padding:20px max(18px,calc((100% - 480px)/2));overflow:auto}
+ main.sheet #shade{display:block;position:absolute;inset:0;background:#14235752;z-index:4;border-radius:0}
+ main.sheet #left{display:block;position:absolute;bottom:0;left:0;right:0;z-index:5;overflow:auto;max-height:94%;padding:16px 18px 22px;border-radius:22px 22px 0 0;box-shadow:0 -4px 25px #212d651a}
+ main.sheet #dismiss{display:flex;width:100%;background:#eef1ff;color:#4b3ad7;margin:0 0 12px}
+ #left h2{font-size:18px}.topic{margin:10px 0 14px;padding:16px}.topic h1{display:block;margin:10px 0 6px;font-size:21px}
+ .topic p{font-size:16px}
+ dialog{padding:16px;max-width:calc(100% - var(--safeL) - var(--safeR) - 16px);max-height:calc(100dvh - var(--safeT) - var(--safeB) - 24px)}
+ dialog>svg{max-height:54dvh}
+ .post.chosen .halo,.post.target .halo{stroke-width:4px;fill:#6455ff40}
+}
+@media(max-width:365px){
+ header{padding:0 5px}header strong.row{font-size:14px}.logo{width:25px;height:25px}nav button{padding:4px 6px}#help{width:32px}
+ .bar button{padding:4px}#quick button{padding:5px 7px}
+ #quick .read svg{display:none}
+ main.focus #focusTime:not(:empty){right:127px}
+}
+@media(max-width:650px) and (max-height:700px){
+ #quick .prompt>svg:first-child{height:52px}
+ #quick .prompt span{-webkit-line-clamp:2}
+ .tile{height:52px}.tile svg{height:29px}
+}
+@media(max-width:960px) and (max-height:510px) and (orientation:landscape){
+ :root{--hdr:48px}
+ main{grid-template-columns:minmax(132px,22%) minmax(0,1fr) minmax(126px,19%);grid-template-rows:minmax(0,1fr)}
+ #quick{justify-content:flex-start;gap:8px;padding:8px;border-right:1px solid var(--line);overflow:auto}
+ #quick .row{flex-wrap:wrap;gap:5px}
+ #quick .short{white-space:normal;width:100%;padding:3px 0}
+ #quick .read,#quick .primary{flex:1 0 100%;min-height:40px}
+ #quick .prompt{flex-direction:column;padding:4px;gap:4px}
+ #quick .prompt>svg:first-child{width:100%!important;height:auto;max-height:104px}
+ #quick .prompt span{flex:none;-webkit-line-clamp:6;font-size:14px}
+ #quick .prompt>svg:last-child{display:none}
+ #rack{grid-area:1/3/2/4;padding:5px;display:block}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));height:100%;gap:4px}
+ .tile{height:100%;min-height:0;font-size:13px;padding:3px 1px}
+ .tile svg{height:calc(100% - 18px)}.tile:after{display:none}
+ #desk{grid-template-rows:40px minmax(0,1fr) 44px}
+ .bar{padding:0}.bar button{min-width:39px;padding:2px 4px}#fit{min-width:46px}.bar .div,#flow svg{display:none}
+ #status{margin-left:4px;font-size:12px;padding:4px 7px}
+ #expand,#trash{padding:4px}#trash{font-size:0;gap:0}
+ main.sheet #left{width:min(390px,85vw);top:0;max-height:100%;border-radius:0 18px 18px 0}
+}
 </style>
 <header><strong class="row"><span class="logo row" data-i="bolt"></span>電路實驗室</strong><nav><button id="free" data-i="lab">自由實驗</button><button id="quiz" data-i="list">限時測驗</button></nav><button id="help" aria-label="操作說明" data-i="help"><span>操作說明</span></button></header>
-<main><aside id="left"></aside><section id="desk"><svg id="board"></svg><span id="focusTime"></span><div id="status"></div><button id="expand" data-i="expand" title="放大工作區"></button><button id="trash" data-i="trash">清空</button><div id="hint" hidden></div>
+<main><div id="quick"></div><button id="shade" aria-label="返回工作區"></button><aside id="left"></aside><section id="desk"><svg id="board"></svg><span id="focusTime"></span><div id="status"></div><button id="expand" data-i="expand" title="放大工作區"></button><button id="trash" data-i="trash">清空</button><div id="hint" hidden></div>
 <div class="bar"><button id="undo" data-i="undo" title="復原"></button><button id="redo" data-i="redo" title="重做"></button><div class="div"></div><button id="minus" data-i="minus" title="縮小"></button><button id="fit" title="完整顯示電路">100%</button><button id="plus" data-i="plus" title="放大"></button><div class="div"></div><button id="flow" data-i="flow" class="accent">電流</button></div></section>
 <aside id="rack"><h2 class="row" data-i="box">實驗器材</h2><div class="tiles" id="tiles"></div><div class="muted row" data-i="hand">點一下或拖入工作區</div></aside></main><dialog id="modal"></dialog>
 <script>
 const offline='<!doctype html>'+document.documentElement.outerHTML
-function downloadCopy(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([offline],{type:'text/html;charset=utf-8'}));a.download='電路實驗室_v4.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function downloadCopy(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([offline],{type:'text/html;charset=utf-8'}));a.download='電路實驗室_v4_1.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 const $=id=>document.getElementById(id),paths={expand:'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',collapse:'M4 9h5V4m6 0v5h5M9 20v-5H4m11 5v-5h5',bulb:'M9 18c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 22h4M12 14V9',swap:'M3 7h15l-3-3M21 17H6l3 3',bolt:'M14 2 4 14h7l-1 8 10-13h-7Z',lab:'M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M7 14h10',list:'M9 5H5v16h14V5h-4M9 3h6v4H9zM8 12h8M8 16h6',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17v.2',trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',undo:'M9 5 3 11l6 6M3 11h11q7 0 7 8',redo:'M15 5l6 6-6 6m6-6H10q-7 0-7 8',minus:'M5 12h14',plus:'M5 12h14M12 5v14',flow:'M2 12h5l3-9 4 18 3-9h5',box:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5',hand:'M5 4l15 9-7 1-4 7z',book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',close:'M6 6l12 12M6 18 18 6'}
 const icon=k=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
 document.querySelectorAll('[data-i]').forEach(e=>{e.insertAdjacentHTML('afterbegin',icon(e.dataset.i));if(e.title)e.setAttribute('aria-label',e.title)})
@@ -174,12 +265,64 @@ solve();let g=$('scene');g.setAttribute('transform','translate('+pan+') scale('+
 let cables=wires.map((w,i)=>{let d=routed(w),c=w.some(x=>x.startsWith('E')||x.startsWith('B'))?w.find(x=>/^[EB]/.test(x)).endsWith(':0'):w.every(x=>x.endsWith(':0')),f=current(w)
 return `<g data-w="${i}" fill="none" stroke-linecap="round"><path d="${d}" stroke="${c?'#283958':'#be2d37'}" stroke-width="8"/><path d="${d}" stroke="${c?'#70839b':'#e85643'}" stroke-width="6"/><path d="${d}" stroke="${c?'#293342':'#ee414a'}" stroke-width="3"/>`+(showFlow&&Math.abs(f)>.00001?`<path class="flow" d="${d}" stroke="#ffe699" stroke-width="3.7" stroke-dasharray="1 19" style="animation-direction:${f>0?'normal':'reverse'}"/>`:'')+`<path class="wire" d="${d}" stroke="transparent" stroke-width="14"/></g>`}).join('');g.innerHTML=parts.map(p=>`<g class="part" data-id="${p.id}" transform="translate(${p.x} ${p.y})">${art(p)}</g>`).join('')+cables+'<path id="temp" stroke="#5740f2" stroke-width="3" stroke-dasharray="7 6" fill="none" pointer-events="none"/>'
 g.querySelectorAll('.part').forEach(el=>{let top=el.cloneNode(false);el.querySelectorAll('.post').forEach(post=>top.append(post));g.append(top)})
+if(mobile.matches&&pending){$('status').innerHTML='<i></i>選擇另一端';$('status').style.color='var(--blue)'}
 if(!parts.length)g.innerHTML+=txt(-pan[0]/zoom,-pan[1]/zoom,mode=='marked'||mode=='end'?'本題未放置器材':'點選或拖入第一件器材',20/zoom,'#566990')
 $('expand').disabled=!parts.length&&!$('desk').parentElement?.classList.contains('focus')
 $('fit').textContent=Math.round(zoom*100)+'%';$('undo').disabled=locked||!past.length;$('redo').disabled=locked||!future.length;$('flow').className=showFlow?'accent':''
 }
+const mobile=matchMedia('(max-width:650px),(max-width:960px) and (max-height:510px)')
+const stage=$('desk').parentElement
+function closeSheet(){
+ stage.classList.remove('sheet')
+ $('left').scrollTop=0
+}
+function openSheet(){
+ if(!mobile.matches)return
+ showPanel()
+ stage.classList.add('sheet')
+ $('left').scrollTop=0
+}
+$('shade').onclick=closeSheet
+mobile.addEventListener('change',closeSheet)
+function mobilePanel(){
+ closeSheet()
+ stage.dataset.mode=mode
+ let quick=$('quick')
+ quick.innerHTML=''
+ if(mode=='ready'||mode=='end')return
+ $('left').insertAdjacentHTML('afterbegin','<button id="dismiss">'+icon('close')+' 返回工作區</button>')
+ $('dismiss').onclick=closeSheet
+ if(mode=='free'){
+ quick.innerHTML='<div class="row"><button id="guide" class="read">'+icon('book')+'實驗指引</button><b class="short">'+demos[demo][0]+'</b><button id="cycle" aria-label="切換示範">'+icon('swap')+'換示範</button></div>'
+ $('cycle').onclick=()=>sample((demo+1)%3)
+ }else{
+ let marked=mode=='marked',item=bank[q],pic=item[4],result=scores[q]
+ quick.innerHTML='<div class="row"><button class="read" id="guide">'+icon('list')+(q+1)+' / 8 '+(marked?'評分':'題目')+'</button>'+(marked?'<b class="score '+(result[0]<maxPoints?'wrong':'')+'">'+result[0]+' / 12.5</b>':'<span class="time" id="miniTime">'+$('clock').textContent+'</span>')+'<button class="primary" id="phoneSend">'+(marked?(q==7?'查看成績':'下一題'):'提交答案')+'</button></div>'
+ quick.insertAdjacentHTML('beforeend','<button class="prompt" id="inspect">'+(marked?'':pic?schematic(item):'')+'<span>'+(marked?(result[0]==maxPoints?'接線正確，查看評分明細':result[1].split('<br>')[0]):pic?'依圖接線 · 點圖放大':item[1])+'</span>'+icon('expand')+'</button>')
+ $('inspect').onclick=()=>{if(marked)openSheet();else if(pic)$('enlarge').click();else openSheet()}
+ $('phoneSend').onclick=()=>$('send').click()
+ }
+ $('guide').onclick=openSheet
+}
+function terminalChoice(p){
+ const options=pins(p.k).map((_,j)=>{
+ const t=key(p,j),meter='AV'.includes(p.k),caption=j==0?'黑色接線柱':meter?'紅色 · '+(p.k=='A'?[0,0.6,3][j]+' A':[0,3,15][j]+' V'):'紅色接線柱'
+ return [caption,()=>{if(pending){connect(pending,t);pending=null}else pending=t;draw()}]
+ })
+ popup(names[p.k]+' '+p.id,'<p>選擇要連接的接線柱</p>',options)
+}
+function phoneSlot(){
+ let cols=width/height>1.3?4:3
+ let dx=190,dy=158,nrows=2
+ for(let r of [0,1,2,-1,3])for(let c of (cols==3?[0,2,1]:[0,3,1,2])){
+  let x=(c-(cols-1)/2)*dx,y=(r-(nrows-1)/2)*dy
+  if(parts.every(p=>Math.abs(p.x-x)>165||Math.abs(p.y-y)>136))return [x,y]
+ }
+ return [0,Math.max(0,...parts.map(p=>p.y))+dy]
+}
+
 let width,height
-function resize(){let r=board.getBoundingClientRect();if(!r.width||!r.height)return;width=Math.max(638,624*r.width/Math.max(1,r.height));height=width*r.height/r.width;board.setAttribute('viewBox',[-width/2,-height/2,width,height].join(' '))}
+function resize(){let r=board.getBoundingClientRect();if(!r.width||!r.height)return;let oldWidth=width;width=mobile.matches?Math.max(610,425*r.width/r.height):Math.max(638,624*r.width/Math.max(1,r.height));height=width*r.height/r.width;board.setAttribute('viewBox',[-width/2,-height/2,width,height].join(' '));if(mobile.matches&&oldWidth&&parts.length&&!drag&&!pinch&&parts.some(p=>Math.abs(p.x*zoom+pan[0])+80*zoom>width/2||Math.abs(p.y*zoom+pan[1])+72*zoom>height/2))arrange()}
 new ResizeObserver(resize).observe(board)
 function coords(e){let t=new DOMPoint(e.clientX,e.clientY).matrixTransform($('scene').getScreenCTM().inverse());return [t.x,t.y]}
 function flash(s){clearTimeout(notice);$('hint').textContent=s;$('hint').hidden=false;notice=setTimeout(()=>$('hint').hidden=true,2400)}
@@ -225,12 +368,12 @@ function toggleSpace(){
 $('expand').onclick=toggleSpace
 function showPanel(){if($('desk').parentElement?.classList.contains('focus'))toggleSpace()}
 function arrange(){
- if(!parts.length){zoom=1;pan=[0,0];draw();return}
+ if(!parts.length||!board.clientWidth){zoom=1;pan=[0,0];draw();return}
  let xs=parts.map(p=>p.x),ys=parts.map(p=>p.y)
  let left=Math.min(...xs)-112,right=Math.max(...xs)+112,top=Math.min(...ys)-85,bottom=Math.max(...ys)+90
  let unit=width/board.clientWidth
- zoom=scaleTo(Math.min(1,(width-24*unit)/(right-left),(height-150*unit)/(bottom-top)))
- pan=[-(right+left)*zoom/2,-(bottom+top)*zoom/2-7*unit];draw()
+ zoom=scaleTo(Math.min(mobile.matches?1.35:1,(width-24*unit)/(right-left),(height-(mobile.matches?12:150)*unit)/(bottom-top)))
+ pan=[-(right+left)*zoom/2,-(bottom+top)*zoom/2-(mobile.matches?0:7)*unit];draw()
 }
 function nearest(e){let [x,y]=coords(e),dist=Math.max(16,(e.pointerType=='touch'?23:15)*width/board.clientWidth/zoom),res;for(let p of parts)for(let j in pins(p.k)){let t=key(p,j),[a,b]=point(t),d=Math.hypot(a-x,b-y);if(d<dist){dist=d;res=t}}return res}
 document.onpointerdown=e=>{
@@ -242,10 +385,10 @@ if(e.pointerType=='touch'&&board.contains(e.target)&&!$('modal').open){
 if((["marked","end"].includes(mode)&&!board.contains(e.target))||e.button||drag||$('modal').open)return
 let t=e.target,k=t.closest('[data-kind]')?.dataset.kind;if(!k&&!board.contains(t))return
 e.preventDefault();let [x,y]=coords(e),a=t.closest('[data-key]')?.dataset.key,p=get(t.closest('[data-id]')?.dataset.id),w=t.closest('[data-w]')?.dataset.w
-if(!k&&e.pointerType=='touch')a=nearest(e)||a
+if(!k&&e.pointerType=='touch'&&(!p||a||!mobile.matches))a=nearest(e)||a
 if(["marked","end"].includes(mode)){p=null;a=null;w=null}
 drag={time:Date.now(),k,a,p,w,x,y,c:e.clientX,d:e.clientY,s:snap(),px:p?.x,py:p?.y,pan:[...pan],id:e.pointerId}
-if(!a&&pending){pending=null;draw()}
+if(!a&&pending&&!(mobile.matches&&p)){pending=null;draw()}
 }
 document.onpointermove=e=>{
 if(touches.has(e.pointerId))touches.set(e.pointerId,{x:e.clientX,y:e.clientY})
@@ -259,11 +402,11 @@ else if(h.a){let b=nearest(e);board.querySelectorAll('.post').forEach(el=>el.cla
 else if(h.p){h.p.x=h.px+x-h.x;h.p.y=h.py+y-h.y;draw()}
 else if(h.w==null){let scale=width/board.clientWidth;pan=[h.pan[0]+dx*scale,h.pan[1]+dy*scale];draw()}}
 document.onpointerup=e=>{if(release(e))return;let h=drag;if(!h||h.id!=e.pointerId)return;drag=null;h.ghost?.remove()
-if(h.k){let pos=coords(e);if(!h.moved){if(zoom>1.3)arrange();let spots=[];for(let y of [0,-165,165,-330,330])for(let x of [0,-192,192,-384,384])spots.push([x-pan[0]/zoom,y-pan[1]/zoom]);pos=spots.find(([x,y])=>Math.abs(x*zoom+pan[0])<width/2-70&&Math.abs(y*zoom+pan[1])<height/2-80&&parts.every(p=>Math.abs(x-p.x)>156||Math.abs(y-p.y)>130));if(!pos){let x=parts.length?Math.max(...parts.map(p=>p.x))+185:0;save();create(h.k,x,0);arrange();return}}
+if(h.k){let pos=coords(e);if(!h.moved){if(mobile.matches){save();create(h.k,...phoneSlot());arrange();return}if(zoom>1.3)arrange();let spots=[];for(let y of [0,-165,165,-330,330])for(let x of [0,-192,192,-384,384])spots.push([x-pan[0]/zoom,y-pan[1]/zoom]);pos=spots.find(([x,y])=>Math.abs(x*zoom+pan[0])<width/2-70&&Math.abs(y*zoom+pan[1])<height/2-80&&parts.every(p=>Math.abs(x-p.x)>156||Math.abs(y-p.y)>130));if(!pos){let x=parts.length?Math.max(...parts.map(p=>p.x))+185:0;save();create(h.k,x,0);arrange();return}}
 else if(!board.contains(document.elementFromPoint(e.clientX,e.clientY)))return
 save();create(h.k,...pos)}
-else if(h.a){if(h.moved){let b=nearest(e);if(b)connect(h.a,b);pending=null}else if(pending){connect(pending,h.a);pending=null}else pending=h.a}
-else if(h.p){if(h.moved)save(h.s);else if(h.p.k=='S'&&Date.now()-h.time<550){save();h.p.on=!h.p.on}else edit(h.p)}
+else if(h.a){if(h.moved){let b=nearest(e);if(b)connect(h.a,b);pending=null;if(!b&&mobile.matches){let target=get(document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-id]')?.dataset.id);if(target){pending=h.a;terminalChoice(target)}}}else if(pending){connect(pending,h.a);pending=null}else pending=h.a}
+else if(h.p){if(h.moved)save(h.s);else if(mobile.matches&&pending){terminalChoice(h.p);return}else if(h.p.k=='S'&&Date.now()-h.time<550){save();h.p.on=!h.p.on}else edit(h.p)}
 else if(h.w!=null&&!h.moved){save();wires.splice(+h.w,1)}draw()}
 window.addEventListener('blur',()=>{touches.clear();pinch=null;cancelMove();draw()})
 document.onpointercancel=e=>{release(e);cancelMove();draw()}
@@ -273,7 +416,7 @@ $('trash').onclick=()=>{if(parts.length){save();parts=[];wires=[];pending=null;d
 $('flow').onclick=()=>{showFlow=!showFlow;draw()}
 $('fit').onclick=arrange
 for(let id of ['minus','plus'])$(id).onclick=()=>{zoom=scaleTo(zoom+(id=='plus'?.15:-.15));draw()}
-document.onkeydown=e=>{if(e.key=='Escape'){pending=null;draw()}if(e.ctrlKey&&e.key=='z')$('undo').click()}
+document.onkeydown=e=>{if(e.key=='Escape'){closeSheet();pending=null;draw()}if(e.ctrlKey&&e.key=='z')$('undo').click()}
 const levels=['基本接線','串並聯','開關控制','電表測量','綜合應用']
 const pool=Array.from({length:5},()=>Array(6))
 pool[0][2]=['電阻回路','將一個定值電阻直接接在電源兩端。','R1']
@@ -452,17 +595,17 @@ l.innerHTML='<div class="spread"><b>第 '+(q+1)+' / 8 題</b><span id="clock"></
 if(bank[q][4])$('enlarge').onclick=()=>popup('依圖接線',schematic(bank[q])+'<p>同類器材可互換。電池組可用一個電源代替，電表須注意正負極及量程。</p>',[['返回工作區',()=>{}]])
 $('send').onclick=()=>{if(!done)submit();else if(q==7){mode='end';panel()}else{q++;start()}};if(done)$('clock').textContent='已交卷';else tick()}
 else{l.innerHTML=head('測驗成績')+'<h1 class="accent">'+total()+' / 100 分</h1>'+btn('retry','重新抽題','primary')+scores.map(([s,m],i)=>'<details class="result"><summary>'+(i+1)+'. '+bank[i][0]+'　'+s+' 分</summary>'+questionBody(bank[i]).replace('id="enlarge"','class="review"').replace('點圖放大 · 依圖用實物接線','')+'<small>'+m+'</small></details>').join('');$('retry').onclick=ready;l.querySelectorAll('.review').forEach(b=>b.onclick=()=>popup('依圖接線',b.innerHTML,[['返回成績',()=>{}]]))}
-l.scrollTop=0
+l.scrollTop=0;mobilePanel()
 }
 function total(){return scores.reduce((s,x)=>s+x[0],0)}
 function ready(){mode='ready';reset();draw();panel()}
 function start(){mode='test';reset();end=Date.now()+limit*1000;draw();panel()}
 function submit(){if(mode!='test')return;touches.clear();pinch=null;drag?.ghost?.remove();drag=null;pending=null;$('modal').close();scores.push([...grade(q),Date.now()>=end?'時間到':'已提交']);mode='marked';draw();panel()}
-function tick(){if(mode!='test')return;let s=Math.ceil((end-Date.now())/1000);if(s<=0)return submit();$('clock').textContent=[Math.floor(s/60),s%60].map(x=>String(x).padStart(2,'0')).join(':');$('focusTime').textContent=$('clock').textContent}
+function tick(){if(mode!='test')return;let s=Math.ceil((end-Date.now())/1000);if(s<=0)return submit();$('clock').textContent=[Math.floor(s/60),s%60].map(x=>String(x).padStart(2,'0')).join(':');$('focusTime').textContent=$('clock').textContent;if($('miniTime'))$('miniTime').textContent=$('clock').textContent}
 setInterval(tick,200)
 let backup
 $('quiz').onclick=()=>{if(mode=='free'){backup=[snap(),pan,zoom,past,future];ready()}}
 $('free').onclick=()=>{if(mode=='free')return;let back=()=>{mode='free';reset();[parts,wires]=JSON.parse(backup[0]);[,pan,zoom,past,future]=backup;draw();panel()};if(['test','marked'].includes(mode))popup('結束測驗？','<p>本次作答進度會清除。</p>',[['結束並返回',back],['繼續測驗',()=>{}]]);else back()}
-$('help').onclick=()=>popup('操作說明','<p>點選或拖曳器材到工作區。雙指捏合縮放，點選百分比讓整個電路回到畫面。點選兩個接線柱或從一端拖到另一端即可接線。同一柱可接多條線，導線交叉處不相連。</p><p>點選導線拆線，點選器材改數值或移除。點一下開關切換通斷，右鍵或長按開關可移除。拖曳空白處移動畫布。</p><p>安培計串聯，伏特計並聯。黑柱接低電勢，兩個紅柱擇一。黃色光點表示傳統電流方向。</p><p>直流簡化模型採用固定燈絲電阻、近似理想安培計及理想伏特計。短路時停止顯示電流。</p>',[['知道了',()=>{}],['下載離線版 HTML',downloadCopy]])
+$('help').onclick=()=>popup('操作說明','<p>點選或拖曳器材到工作區。手機上可以先點接線柱，再點另一件器材的主體選擇接線柱。雙指捏合縮放，點選百分比讓整個電路回到畫面。點選兩個接線柱或從一端拖到另一端即可接線。同一柱可接多條線，導線交叉處不相連。</p><p>點選導線拆線，點選器材改數值或移除。點一下開關切換通斷，右鍵或長按開關可移除。拖曳空白處移動畫布。</p><p>安培計串聯，伏特計並聯。黑柱接低電勢，兩個紅柱擇一。黃色光點表示傳統電流方向。</p><p>直流簡化模型採用固定燈絲電阻、近似理想安培計及理想伏特計。短路時停止顯示電流。</p>',[['知道了',()=>{}],['下載離線版 HTML',downloadCopy]])
 resize();sample(0)
 </script></html>
